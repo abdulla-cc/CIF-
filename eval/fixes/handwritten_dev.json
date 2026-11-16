@@ -1,0 +1,23 @@
+{
+  "description": "Hand-written reference fixes for every axe-detected bug on the dev pages. Held-out pages are deliberately not covered.",
+  "fixes": [
+    {"bug": "B01", "page": "index.html", "rule": "image-alt", "target": ["#logo"],
+     "patch": {"operations": [{"op": "set_attribute", "selector": "#logo", "name": "alt", "value": "Fernleaf Outdoor Supply"}]}},
+    {"bug": "B02", "page": "index.html", "rule": "link-name", "target": ["#cart-link"],
+     "patch": {"operations": [{"op": "set_attribute", "selector": "#cart-link", "name": "aria-label", "value": "Rental prices"}]}},
+    {"bug": "B03", "page": "index.html", "rule": "color-contrast", "target": ["#intro"],
+     "patch": {"operations": [{"op": "set_style", "selector": "#intro", "property": "color", "value": "#595959"}]}},
+    {"bug": "B04", "page": "index.html", "rule": "heading-order", "target": ["#news-heading"],
+     "patch": {"operations": [{"op": "replace_html", "selector": "#news-heading", "html": "<h2 id=\"news-heading\">Latest news</h2>"}]}},
+    {"bug": "B06", "page": "contact.html", "rule": "label", "target": ["#email"],
+     "patch": {"operations": [{"op": "insert_html", "selector": "#email", "position": "beforebegin", "html": "<label for=\"email\">Email</label>"}]}},
+    {"bug": "B07", "page": "contact.html", "rule": "select-name", "target": ["#topic"],
+     "patch": {"operations": [{"op": "insert_html", "selector": "#topic", "position": "beforebegin", "html": "<label for=\"topic\">Topic</label>"}]}},
+    {"bug": "B08", "page": "contact.html", "rule": "button-name", "target": ["#send-btn"],
+     "patch": {"operations": [{"op": "set_attribute", "selector": "#send-btn", "name": "aria-label", "value": "Send message"}]}},
+    {"bug": "B09", "page": "contact.html", "rule": "autocomplete-valid", "target": ["#phone"],
+     "patch": {"operations": [{"op": "set_attribute", "selector": "#phone", "name": "autocomplete", "value": "tel"}]}},
+    {"bug": "B15", "page": "gallery.html", "rule": "frame-title", "target": ["#store-map"],
+     "patch": {"operations": [{"op": "set_attribute", "selector": "#store-map", "name": "title", "value": "Map showing our store location"}]}}
+  ]
+}

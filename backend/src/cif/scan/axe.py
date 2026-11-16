@@ -35,10 +35,17 @@ def scan_page(page: Page) -> dict:
     }
 
 
-def open_page(browser, url: str, offline: bool = False) -> Page:
+def open_page(browser, url: str, offline: bool = False, har: Path | None = None,
+              record_har: bool = False) -> Page:
+    """Open url with axe injected. With har: record responses to it, or replay from it (no network).
+
+    A recording is only written to disk when the page's context is closed.
+    """
     # Init scripts run in every frame and are not blocked by a site's Content Security Policy.
     context = browser.new_context()
     context.add_init_script(script=AXE_JS)
+    if har:
+        context.route_from_har(har, update=record_har, update_content="embed", not_found="abort")
     if offline:  # only the page's own host may be requested
         host = urlsplit(url).netloc
         context.route(

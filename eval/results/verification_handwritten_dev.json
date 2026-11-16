@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "date": "2026-11-16",
+    "chromium": "158.0.8127.18",
+    "git": "f8c2c3d",
+    "fixes_file": "eval/fixes/handwritten_dev.json"
+  },
+  "fixes": 9,
+  "verified": 9,
+  "verification_rate": 1.0,
+  "by_status": {
+    "verified": 9
+  },
+  "pages": {
+    "index.html": {
+      "violations_before": 4,
+      "violations_after_all_verified_fixes": 0
+    },
+    "contact.html": {
+      "violations_before": 4,
+      "violations_after_all_verified_fixes": 0
+    },
+    "gallery.html": {
+      "violations_before": 1,
+      "violations_after_all_verified_fixes": 0
+    }
+  },
+  "results": [
+    {
+      "bug": "B01",
+      "rule": "image-alt",
+      "target": [
+        "#logo"
+      ],
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "bug": "B02",
+      "rule": "link-name",
+      "target": [
+        "#cart-link"
+      ],
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "bug": "B03",
+      "rule": "color-contrast",
+      "target": [
+        "#intro"
+      ],
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "bug": "B04",
+      "rule": "heading-order",
+      "target": [
+        "#news-heading"
+      ],
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "bug": "B06",
+      "rule": "label",
+      "target": [
+        "#email"
+      ],
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "bug": "B07",
+      "rule": "select-name",
+      "target": [
+        "#topic"
+      ],
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "bug": "B08",
+      "rule": "button-name",
+      "target": [
+        "#send-btn"
+      ],
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "bug": "B09",
+      "rule": "autocomplete-valid",
+      "target": [
+        "#phone"
+      ],
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "bug": "B15",
+      "rule": "frame-title",
+      "target": [
+        "#store-map"
+      ],
+      "status": "verified",
+      "detail": null
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "note": "A barrier counts as found only if a relevant rule fired. Drafted by Claude from the page markup on 2026-11-16; reviewed and accepted by the project author (Abdalla) on 2026-11-16.",
+  "excluded": {
+    "tests/content-content-is-not-organised-into-well-defined-groups-or-chunks-using-headings,-lists,-and-other-visual-mechanisms.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one.",
+    "tests/headings-missing-h1.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one.",
+    "tests/keyboard-access-keyboard-trap.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one.",
+    "tests/language-of-content-html-element-has-an-empty-lang-attribute.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one.",
+    "tests/language-of-content-html-element-has-an-invalid-value-in-the-lang-attribute.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one.",
+    "tests/language-of-content-html-element-has-lang-attribute-set-to-wrong-language.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one.",
+    "tests/language-of-content-html-element-is-missing-a-lang-attribute.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one.",
+    "tests/page-title-empty-page-title.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one.",
+    "tests/page-title-inappropriate-page-title.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one.",
+    "tests/page-title-missing-page-title.html": "The barrier is on a linked example page that holds several barriers, so a finding cannot be attributed to this one."
+  },
+  "verdicts": {
+    "tests/buttons-empty-alt-attribute-on-image-button.html": {
+      "barrier": "Empty alt attribute on image button",
+      "rules_fired": [
+        "input-image-alt"
+      ],
+      "relevant_rules": [
+        "input-image-alt"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/buttons-empty-button.html": {
+      "barrier": "Empty button",
+      "rules_fired": [
+        "button-name"
+      ],
+      "relevant_rules": [
+        "button-name"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/buttons-image-button-has-no-alt-attribute.html": {
+      "barrier": "Image button has no alt attribute",
+      "rules_fired": [
+        "input-image-alt"
+      ],
+      "relevant_rules": [
+        "input-image-alt"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/colour-and-contrast-large-text-does-not-have-a-contrast-ratio-of-at-least-31-so-does-not-meet-aa.html": {
+      "barrier": "Large text does not have a contrast ratio of at least 3:1 so does not meet AA",
+      "rules_fired": [
+        "color-contrast"
+      ],
+      "relevant_rules": [
+        "color-contrast"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/colour-and-contrast-large-text-does-not-have-a-contrast-ratio-of-at-least-45-1-so-does-not-meet-aaa.html": {
+      "barrier": "Large text does not have a contrast ratio of at least 4.5:1 so does not meet AAA",
+      "rules_fired": [
+        "color-contrast"
+      ],
+      "relevant_rules": [
+        "color-contrast"
+      ],
+      "reason": "AAA barrier; the text also fails AA, which is the level axe checks."
+    },
+    "tests/colour-and-contrast-small-text-does-not-have-a-contrast-ratio-of-at-least-45-1-so-does-not-meet-aa.html": {
+      "barrier": "Small text does not have a contrast ratio of at least 4.5:1 so does not meet AA",
+      "rules_fired": [
+        "color-contrast"
+      ],
+      "relevant_rules": [
+        "color-contrast"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/colour-and-contrast-small-text-does-not-have-a-contrast-ratio-of-at-least-71-so-does-not-meet-aaa.html": {
+      "barrier": "Small text does not have a contrast ratio of at least 7:1 so does not meet AAA",
+      "rules_fired": [
+        "color-contrast"
+      ],
+      "relevant_rules": [
+        "color-contrast"
+      ],
+      "reason": "AAA barrier; the text also fails AA, which is the level axe checks."
+    },
+    "tests/content-content-is-not-in-correct-reading-order-in-source-code.html": {
+      "barrier": "Content is not in correct reading order in source code",
+      "rules_fired": [
+        "heading-order"
+      ],
+      "relevant_rules": [],
+      "reason": "heading-order fires on the example's h4 after the template h1; unrelated to source order."
+    },
+    "tests/forms-empty-label-found.html": {
+      "barrier": "Empty label found",
+      "rules_fired": [
+        "label"
+      ],
+      "relevant_rules": [
+        "label"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/forms-errors-identified-with-a-poor-colour-contrast.html": {
+      "barrier": "Errors identified with a poor colour contrast",
+      "rules_fired": [
+        "color-contrast"
+      ],
+      "relevant_rules": [
+        "color-contrast"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/forms-form-element-has-no-label.html": {
+      "barrier": "Form element has no label",
+      "rules_fired": [
+        "label"
+      ],
+      "relevant_rules": [
+        "label"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/forms-group-of-check-boxes-not-enclosed-in-a-fieldset.html": {
+      "barrier": "Group of check boxes not enclosed in a fieldset",
+      "rules_fired": [
+        "heading-order"
+      ],
+      "relevant_rules": [],
+      "reason": "heading-order fires on the example's h4; nothing flags the missing fieldset."
+    },
+    "tests/forms-group-of-radio-buttons-not-enclosed-in-a-fieldset.html": {
+      "barrier": "Group of radio buttons not enclosed in a fieldset",
+      "rules_fired": [
+        "heading-order"
+      ],
+      "relevant_rules": [],
+      "reason": "heading-order fires on the example's h4; nothing flags the missing fieldset."
+    },
+    "tests/forms-label-element-with-for-attribute-but-not-matching-id=-attribute-of-form-control.html": {
+      "barrier": "Label element with for= attribute but not matching id= attribute of form control",
+      "rules_fired": [
+        "label"
+      ],
+      "relevant_rules": [
+        "label"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/forms-labels-missing-when-they-would-look-clumsy-for-some-form-controls.html": {
+      "barrier": "Labels missing when they would look clumsy for some form controls",
+      "rules_fired": [
+        "label"
+      ],
+      "relevant_rules": [
+        "label"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/forms-missing-labels-in-checkboxes.html": {
+      "barrier": "Missing labels in checkboxes",
+      "rules_fired": [
+        "label"
+      ],
+      "relevant_rules": [
+        "label"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/forms-two-unique-labels-but-identical-for=-attributes.html": {
+      "barrier": "Two unique labels, but identical for= attributes",
+      "rules_fired": [
+        "form-field-multiple-labels"
+      ],
+      "relevant_rules": [
+        "form-field-multiple-labels"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/frames-iframe-is-missing-a-title-attribute.html": {
+      "barrier": "iframe is missing a title attribute",
+      "rules_fired": [
+        "frame-title"
+      ],
+      "relevant_rules": [
+        "frame-title"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/headings-empty-heading.html": {
+      "barrier": "Empty heading",
+      "rules_fired": [
+        "empty-heading",
+        "heading-order"
+      ],
+      "relevant_rules": [
+        "empty-heading"
+      ],
+      "reason": "empty-heading tests it; heading-order also fires but is incidental."
+    },
+    "tests/headings-headings-not-structured-in-a-hierarchical-manner.html": {
+      "barrier": "Headings not structured in a hierarchical manner",
+      "rules_fired": [
+        "heading-order"
+      ],
+      "relevant_rules": [
+        "heading-order"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/html-article-element-used-to-mark-up-an-element-thats-not-an-article-blog-post-etc..html": {
+      "barrier": "Article element used to mark-up an element that's not an article/blog post etc.",
+      "rules_fired": [
+        "target-size"
+      ],
+      "relevant_rules": [],
+      "reason": "target-size fires on small example links; unrelated to article semantics."
+    },
+    "tests/html-invalid-aria-role-names.html": {
+      "barrier": "Invalid ARIA role names",
+      "rules_fired": [
+        "aria-roles",
+        "color-contrast"
+      ],
+      "relevant_rules": [
+        "aria-roles"
+      ],
+      "reason": "aria-roles tests it; color-contrast also fires but is incidental."
+    },
+    "tests/html-object-not-embedded-accessibly-wmode-parameter-not-set-to-window.html": {
+      "barrier": "Object not embedded accessibly - wmode parameter not set to window",
+      "rules_fired": [
+        "color-contrast"
+      ],
+      "relevant_rules": [],
+      "reason": "color-contrast review item is unrelated to the wmode parameter."
+    },
+    "tests/images-background-image-that-conveys-information-does-not-have-a-text-alternative.html": {
+      "barrier": "Background image that conveys information does not have a text alternative",
+      "rules_fired": [
+        "color-contrast"
+      ],
+      "relevant_rules": [],
+      "reason": "color-contrast review item (text over a background) is not the missing text alternative."
+    },
+    "tests/images-image-with-no-alt-attribute.html": {
+      "barrier": "Image with no alt attribute",
+      "rules_fired": [
+        "image-alt"
+      ],
+      "relevant_rules": [
+        "image-alt"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/images-image-with-presentation-role-has-non-empty-alt.html": {
+      "barrier": "Image with presentation role has non-empty alt",
+      "rules_fired": [
+        "aria-allowed-role"
+      ],
+      "relevant_rules": [
+        "aria-allowed-role"
+      ],
+      "reason": "Flags role=presentation conflicting with a non-empty alt."
+    },
+    "tests/keyboard-access-tabindex-greater-than-0.html": {
+      "barrier": "Tabindex greater than 0",
+      "rules_fired": [
+        "tabindex"
+      ],
+      "relevant_rules": [
+        "tabindex"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/language-of-content-lang-attribute-used-to-identify-change-of-language-but-with-invalid-value.html": {
+      "barrier": "lang attribute used to identify change of language, but with invalid value",
+      "rules_fired": [
+        "valid-lang"
+      ],
+      "relevant_rules": [
+        "valid-lang"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/links-blank-link-text.html": {
+      "barrier": "Blank link text",
+      "rules_fired": [
+        "link-name"
+      ],
+      "relevant_rules": [
+        "link-name"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/links-image-link-alt-text-repeats-text-in-the-link.html": {
+      "barrier": "Image link alt text repeats text in the link",
+      "rules_fired": [
+        "image-redundant-alt"
+      ],
+      "relevant_rules": [
+        "image-redundant-alt"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/links-image-link-with-no-alternative-text.html": {
+      "barrier": "Image link with no alternative text",
+      "rules_fired": [
+        "link-name"
+      ],
+      "relevant_rules": [
+        "link-name"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/links-uninformative-link-text.html": {
+      "barrier": "Uninformative link text",
+      "rules_fired": [
+        "heading-order"
+      ],
+      "relevant_rules": [],
+      "reason": "heading-order fires on the example's h4; nothing flags 'Read more'."
+    },
+    "tests/lists-dt-or-dd-elements-that-are-not-contained-within-a-dl-element.html": {
+      "barrier": "DT or DD elements that are not contained within a DL element",
+      "rules_fired": [
+        "dlitem"
+      ],
+      "relevant_rules": [
+        "dlitem"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/lists-improperly-nested-lists.html": {
+      "barrier": "Improperly nested lists",
+      "rules_fired": [
+        "list"
+      ],
+      "relevant_rules": [
+        "list"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/lists-li-element-with-no-parent.html": {
+      "barrier": "LI element with no parent",
+      "rules_fired": [
+        "listitem"
+      ],
+      "relevant_rules": [
+        "listitem"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/multimedia-embedded-video-file-is-missing-text-alternative.html": {
+      "barrier": "Embedded video file is missing text alternative",
+      "rules_fired": [
+        "video-caption"
+      ],
+      "relevant_rules": [
+        "video-caption"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/multimedia-flashing-content-doesnt-have-warning.html": {
+      "barrier": "Flashing content doesn't have warning",
+      "rules_fired": [
+        "frame-tested"
+      ],
+      "relevant_rules": [],
+      "reason": "frame-tested only means axe could not look inside the (blocked) YouTube iframe."
+    },
+    "tests/navigation-inadequately-sized-clickable-targets-found.html": {
+      "barrier": "Inadequately-sized clickable targets found",
+      "rules_fired": [
+        "target-size"
+      ],
+      "relevant_rules": [
+        "target-size"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/page-layout-wide-page-forces-users-to-scroll-horizontally.html": {
+      "barrier": "Wide page forces users to scroll horizontally",
+      "rules_fired": [
+        "color-contrast",
+        "scrollable-region-focusable"
+      ],
+      "relevant_rules": [],
+      "reason": "Borderline: scrollable-region-focusable is about keyboard access to the scrolling box, a different barrier from reflow; color-contrast is incidental."
+    },
+    "tests/tables-table-has-an-empty-table-header.html": {
+      "barrier": "Table has an empty table header",
+      "rules_fired": [
+        "empty-table-header"
+      ],
+      "relevant_rules": [
+        "empty-table-header"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/tables-table-that-only-has-th-elements-in-it.html": {
+      "barrier": "Table that only has TH elements in it",
+      "rules_fired": [
+        "th-has-data-cells"
+      ],
+      "relevant_rules": [
+        "th-has-data-cells"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/tables-table-used-for-layout.html": {
+      "barrier": "Table used for layout",
+      "rules_fired": [
+        "target-size"
+      ],
+      "relevant_rules": [],
+      "reason": "target-size fires on small example links; unrelated to layout tables."
+    },
+    "tests/typography-blink-element-found.html": {
+      "barrier": "Blink element found",
+      "rules_fired": [
+        "blink"
+      ],
+      "relevant_rules": [
+        "blink"
+      ],
+      "reason": "Rule directly tests this barrier."
+    },
+    "tests/typography-marquee-element-found.html": {
+      "barrier": "Marquee element found",
+      "rules_fired": [
+        "marquee"
+      ],
+      "relevant_rules": [
+        "marquee"
+      ],
+      "reason": "Rule directly tests this barrier."
+    }
+  }
+}

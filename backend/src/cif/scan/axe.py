@@ -1,6 +1,7 @@
 """Run axe-core on a web page inside headless Chromium."""
 
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from playwright.sync_api import Page, sync_playwright
 
@@ -34,10 +35,18 @@ def scan_page(page: Page) -> dict:
     }
 
 
-def open_page(browser, url: str) -> Page:
+def open_page(browser, url: str, offline: bool = False) -> Page:
     # Init scripts run in every frame and are not blocked by a site's Content Security Policy.
     context = browser.new_context()
     context.add_init_script(script=AXE_JS)
+    if offline:  # only the page's own host may be requested
+        host = urlsplit(url).netloc
+        context.route(
+            "**/*",
+            lambda route: route.continue_()
+            if urlsplit(route.request.url).netloc == host
+            else route.abort(),
+        )
     page = context.new_page()
     page.goto(url, wait_until="load")
     return page

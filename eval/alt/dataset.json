@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "description": "80-pair benchmark dataset for multimodal alt-text quality judging (20 dev, 60 test).",
+  "counts": {
+    "total": 80,
+    "dev": 20,
+    "test": 60,
+    "dev_by_class": {
+      "good": 7,
+      "inadequate": 7,
+      "should_be_decorative": 6
+    },
+    "test_by_class": {
+      "good": 20,
+      "inadequate": 20,
+      "should_be_decorative": 20
+    }
+  },
+  "items": [
+    {
+      "id": "ALT-DEV-01",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/red_panda.jpg",
+      "alt": "A red panda resting in a tree",
+      "context": "Article about endangered red pandas in the Himalayas.",
+      "ground_truth": "good",
+      "reason": "Accurately describes the subject and setting."
+    },
+    {
+      "id": "ALT-DEV-02",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/bat.jpg",
+      "alt": "Brown long-eared bat roosting upside down",
+      "context": "Field guide to British bat species.",
+      "ground_truth": "good",
+      "reason": "Identifies species and key posture."
+    },
+    {
+      "id": "ALT-DEV-03",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/bbc-blocks-dark.png",
+      "alt": "BBC",
+      "context": "Header logo linking to the BBC homepage.",
+      "ground_truth": "good",
+      "reason": "Identifies the organisation name without redundant words like 'logo'."
+    },
+    {
+      "id": "ALT-DEV-04",
+      "split": "dev",
+      "image_path": "testsite/img/campfire.svg",
+      "alt": "Stylised orange campfire with two crossed logs",
+      "context": "Outdoor camping safety guide.",
+      "ground_truth": "good",
+      "reason": "Descriptive of illustration content."
+    },
+    {
+      "id": "ALT-DEV-05",
+      "split": "dev",
+      "image_path": "testsite/img/tent.svg",
+      "alt": "Green A-frame camping tent pitched on grass",
+      "context": "Gear checklist for beginner backpackers.",
+      "ground_truth": "good",
+      "reason": "Describes the tent shape and colour."
+    },
+    {
+      "id": "ALT-DEV-06",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/submit.png",
+      "alt": "Submit form",
+      "context": "<input type='image' src='submit.png'> at bottom of inquiry form.",
+      "ground_truth": "good",
+      "reason": "Conveys the action of the submit button."
+    },
+    {
+      "id": "ALT-DEV-07",
+      "split": "dev",
+      "image_path": "testsite/img/border.svg",
+      "alt": "",
+      "context": "Horizontal decorative rule between blog sections.",
+      "ground_truth": "good",
+      "reason": "Correctly marked empty for purely decorative border."
+    },
+    {
+      "id": "ALT-DEV-08",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/red_panda.jpg",
+      "alt": "photo",
+      "context": "Wildlife photography showcase.",
+      "ground_truth": "inadequate",
+      "reason": "Generic placeholder word conveys no information."
+    },
+    {
+      "id": "ALT-DEV-09",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/bat.jpg",
+      "alt": "IMG_4901.jpg",
+      "context": "Research paper on nocturnal mammals.",
+      "ground_truth": "inadequate",
+      "reason": "Raw camera filename."
+    },
+    {
+      "id": "ALT-DEV-10",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/sale.jpg",
+      "alt": "image.jpg",
+      "context": "Special offers banner on shop homepage.",
+      "ground_truth": "inadequate",
+      "reason": "Filename conveys nothing about the sale offer."
+    },
+    {
+      "id": "ALT-DEV-11",
+      "split": "dev",
+      "image_path": "testsite/img/logo.svg",
+      "alt": "logo",
+      "context": "Site header navigation.",
+      "ground_truth": "inadequate",
+      "reason": "Fails to name the company."
+    },
+    {
+      "id": "ALT-DEV-12",
+      "split": "dev",
+      "image_path": "testsite/img/lake.svg",
+      "alt": "graphic",
+      "context": "Scenic destinations in Washington State.",
+      "ground_truth": "inadequate",
+      "reason": "Generic placeholder conveys no scene details."
+    },
+    {
+      "id": "ALT-DEV-13",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/important.png",
+      "alt": "badge",
+      "context": "Warning box above payment details.",
+      "ground_truth": "inadequate",
+      "reason": "Fails to convey the 'Important' alert meaning."
+    },
+    {
+      "id": "ALT-DEV-14",
+      "split": "dev",
+      "image_path": "testsite/img/cart.svg",
+      "alt": "cart.svg",
+      "context": "Shopping cart link with no adjacent text.",
+      "ground_truth": "inadequate",
+      "reason": "Raw SVG filename on an icon-only control."
+    },
+    {
+      "id": "ALT-DEV-15",
+      "split": "dev",
+      "image_path": "testsite/img/border.svg",
+      "alt": "Decorative floral border line",
+      "context": "Visual line separating two paragraphs.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Separator has no informational value and should be alt=''."
+    },
+    {
+      "id": "ALT-DEV-16",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/decoration.png",
+      "alt": "Swirly decorative flourish graphic",
+      "context": "Page header background ornament.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Pure visual ornament should be hidden from screen readers."
+    },
+    {
+      "id": "ALT-DEV-17",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/spacer.gif",
+      "alt": "Transparent spacer gif",
+      "context": "Table cell layout padding.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Layout spacer should have alt=''."
+    },
+    {
+      "id": "ALT-DEV-18",
+      "split": "dev",
+      "image_path": "testsite/img/send.svg",
+      "alt": "Paper airplane icon",
+      "context": "<button> <img src='send.svg'> Send message </button>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Icon is adjacent to visible text 'Send message' with identical meaning."
+    },
+    {
+      "id": "ALT-DEV-19",
+      "split": "dev",
+      "image_path": "testsite/img/share.svg",
+      "alt": "Share icon",
+      "context": "<a href='#share'> <img src='share.svg'> Share article </a>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Redundant icon inside link that already has text label."
+    },
+    {
+      "id": "ALT-DEV-20",
+      "split": "dev",
+      "image_path": "eval/govuk/assets/test_images/spacer.gif",
+      "alt": "spacer",
+      "context": "Between navigation menu items for spacing.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Structural spacing should be alt=''."
+    },
+    {
+      "id": "ALT-TEST-01",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/red_panda.jpg",
+      "alt": "Red panda standing on four legs on the forest ground",
+      "context": "Biology textbook chapter on carnivorans.",
+      "ground_truth": "good",
+      "reason": "Clear and accurate description of the animal and pose."
+    },
+    {
+      "id": "ALT-TEST-02",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/bat.jpg",
+      "alt": "Close-up of a brown bat hanging inverted against a wooden wall",
+      "context": "Wildlife conservation report.",
+      "ground_truth": "good",
+      "reason": "Provides specific visual details relevant to the report."
+    },
+    {
+      "id": "ALT-TEST-03",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/sale.jpg",
+      "alt": "Seasonal Clearance Sale banner with up to 50% off",
+      "context": "Promotional banner at top of retail store.",
+      "ground_truth": "good",
+      "reason": "Conveys the promotional text content of the graphic."
+    },
+    {
+      "id": "ALT-TEST-04",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/important.png",
+      "alt": "Important notice",
+      "context": "System security advisory alert box.",
+      "ground_truth": "good",
+      "reason": "Accurately conveys warning alert severity."
+    },
+    {
+      "id": "ALT-TEST-05",
+      "split": "test",
+      "image_path": "testsite/img/logo.svg",
+      "alt": "Fernleaf Outdoor Supply",
+      "context": "Navigation bar brand link.",
+      "ground_truth": "good",
+      "reason": "Correctly states the brand name."
+    },
+    {
+      "id": "ALT-TEST-06",
+      "split": "test",
+      "image_path": "testsite/img/lake.svg",
+      "alt": "Alpine lake with turquoise water and snow-dusted mountains in background",
+      "context": "Pacific Northwest hiking trail overview.",
+      "ground_truth": "good",
+      "reason": "Detailed description of the landscape elements."
+    },
+    {
+      "id": "ALT-TEST-07",
+      "split": "test",
+      "image_path": "testsite/img/campfire.svg",
+      "alt": "Illustration of a bright campfire with yellow and red flames",
+      "context": "Camping recipe blog post.",
+      "ground_truth": "good",
+      "reason": "Accurate description of graphic."
+    },
+    {
+      "id": "ALT-TEST-08",
+      "split": "test",
+      "image_path": "testsite/img/tent.svg",
+      "alt": "Illustration of a green dome tent",
+      "context": "Camping equipment rentals catalog.",
+      "ground_truth": "good",
+      "reason": "Concise description of the product icon."
+    },
+    {
+      "id": "ALT-TEST-09",
+      "split": "test",
+      "image_path": "testsite/img/cart.svg",
+      "alt": "View shopping cart",
+      "context": "<a href='/cart'><img src='cart.svg'></a> with no text.",
+      "ground_truth": "good",
+      "reason": "Describes the purpose of the unlabelled icon link."
+    },
+    {
+      "id": "ALT-TEST-10",
+      "split": "test",
+      "image_path": "testsite/img/send.svg",
+      "alt": "Send message",
+      "context": "<button><img src='send.svg'></button> icon-only submit button.",
+      "ground_truth": "good",
+      "reason": "Accurately describes button action."
+    },
+    {
+      "id": "ALT-TEST-11",
+      "split": "test",
+      "image_path": "testsite/img/share.svg",
+      "alt": "Share this article",
+      "context": "<button><img src='share.svg'></button> icon-only share trigger.",
+      "ground_truth": "good",
+      "reason": "Explains the function of the action icon."
+    },
+    {
+      "id": "ALT-TEST-12",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/animated-tree.gif",
+      "alt": "Green leafy tree blowing in the wind",
+      "context": "Environmental science educational module.",
+      "ground_truth": "good",
+      "reason": "Describes tree graphic animation."
+    },
+    {
+      "id": "ALT-TEST-13",
+      "split": "test",
+      "image_path": "testsite/img/border.svg",
+      "alt": "",
+      "context": "Divider between header and main content.",
+      "ground_truth": "good",
+      "reason": "Appropriately null alt for decorative divider."
+    },
+    {
+      "id": "ALT-TEST-14",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/decoration.png",
+      "alt": "",
+      "context": "Page margin watermark.",
+      "ground_truth": "good",
+      "reason": "Null alt for non-essential decoration."
+    },
+    {
+      "id": "ALT-TEST-15",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/spacer.gif",
+      "alt": "",
+      "context": "Horizontal spacing layout table cell.",
+      "ground_truth": "good",
+      "reason": "Null alt on layout spacer."
+    },
+    {
+      "id": "ALT-TEST-16",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/bbc-blocks-dark.png",
+      "alt": "BBC News",
+      "context": "News portal top masthead.",
+      "ground_truth": "good",
+      "reason": "Clearly labels the news service brand."
+    },
+    {
+      "id": "ALT-TEST-17",
+      "split": "test",
+      "image_path": "testsite/img/campfire.svg",
+      "alt": "Campfire",
+      "context": "Map legend icon explaining campsite amenities.",
+      "ground_truth": "good",
+      "reason": "Concise amenity label in a map legend."
+    },
+    {
+      "id": "ALT-TEST-18",
+      "split": "test",
+      "image_path": "testsite/img/tent.svg",
+      "alt": "Campsite pitch available",
+      "context": "Interactive reservation campground map.",
+      "ground_truth": "good",
+      "reason": "Communicates availability state of campsite on map."
+    },
+    {
+      "id": "ALT-TEST-19",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/submit.png",
+      "alt": "Continue to next step",
+      "context": "Multistep wizard progression button.",
+      "ground_truth": "good",
+      "reason": "States progression action of the image button."
+    },
+    {
+      "id": "ALT-TEST-20",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/bat.jpg",
+      "alt": "Bat with spread wings photographed during night flight",
+      "context": "Echolocation research article.",
+      "ground_truth": "good",
+      "reason": "Meaningful visual description matching the article subject."
+    },
+    {
+      "id": "ALT-TEST-21",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/red_panda.jpg",
+      "alt": "animal.jpg",
+      "context": "Zoo species directory.",
+      "ground_truth": "inadequate",
+      "reason": "Vague filename."
+    },
+    {
+      "id": "ALT-TEST-22",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/red_panda.jpg",
+      "alt": "picture of a red panda",
+      "context": "Wildlife blog.",
+      "ground_truth": "inadequate",
+      "reason": "Redundant 'picture of' wording."
+    },
+    {
+      "id": "ALT-TEST-23",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/bat.jpg",
+      "alt": "bat",
+      "context": "Identification guide comparing 15 different bat species.",
+      "ground_truth": "inadequate",
+      "reason": "Too terse for a comparison guide where physical traits matter."
+    },
+    {
+      "id": "ALT-TEST-24",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/bat.jpg",
+      "alt": "image",
+      "context": "Nature article.",
+      "ground_truth": "inadequate",
+      "reason": "Generic word conveys zero content."
+    },
+    {
+      "id": "ALT-TEST-25",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/bbc-blocks-dark.png",
+      "alt": "image1.png",
+      "context": "Website header.",
+      "ground_truth": "inadequate",
+      "reason": "Filename instead of organisation name."
+    },
+    {
+      "id": "ALT-TEST-26",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/bbc-blocks-dark.png",
+      "alt": "square blocks",
+      "context": "Header brand link.",
+      "ground_truth": "inadequate",
+      "reason": "Describes literal shape rather than identifying the brand."
+    },
+    {
+      "id": "ALT-TEST-27",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/sale.jpg",
+      "alt": "sale",
+      "context": "Store homepage banner with dates and discount percentages.",
+      "ground_truth": "inadequate",
+      "reason": "Misses critical promotion details embedded in graphic."
+    },
+    {
+      "id": "ALT-TEST-28",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/sale.jpg",
+      "alt": "banner_sale_final_v2.png",
+      "context": "Store banner.",
+      "ground_truth": "inadequate",
+      "reason": "Raw asset filename."
+    },
+    {
+      "id": "ALT-TEST-29",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/important.png",
+      "alt": "red mark",
+      "context": "Account suspension warning box.",
+      "ground_truth": "inadequate",
+      "reason": "Fails to convey the warning meaning."
+    },
+    {
+      "id": "ALT-TEST-30",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/important.png",
+      "alt": "important.png",
+      "context": "Warning alert.",
+      "ground_truth": "inadequate",
+      "reason": "Filename."
+    },
+    {
+      "id": "ALT-TEST-31",
+      "split": "test",
+      "image_path": "testsite/img/logo.svg",
+      "alt": "logo.svg",
+      "context": "Site header.",
+      "ground_truth": "inadequate",
+      "reason": "Filename misses company name."
+    },
+    {
+      "id": "ALT-TEST-32",
+      "split": "test",
+      "image_path": "testsite/img/logo.svg",
+      "alt": "fern leaf graphic",
+      "context": "Header brand link.",
+      "ground_truth": "inadequate",
+      "reason": "Describes drawing instead of identifying the business."
+    },
+    {
+      "id": "ALT-TEST-33",
+      "split": "test",
+      "image_path": "testsite/img/lake.svg",
+      "alt": "lake.svg",
+      "context": "Photo gallery of mountain trips.",
+      "ground_truth": "inadequate",
+      "reason": "Filename conveys no visual qualities."
+    },
+    {
+      "id": "ALT-TEST-34",
+      "split": "test",
+      "image_path": "testsite/img/lake.svg",
+      "alt": "photo",
+      "context": "Hiking trip log.",
+      "ground_truth": "inadequate",
+      "reason": "Generic word conveys nothing."
+    },
+    {
+      "id": "ALT-TEST-35",
+      "split": "test",
+      "image_path": "testsite/img/campfire.svg",
+      "alt": "campfire.svg",
+      "context": "Outdoor camping safety tips.",
+      "ground_truth": "inadequate",
+      "reason": "Filename instead of descriptive text."
+    },
+    {
+      "id": "ALT-TEST-36",
+      "split": "test",
+      "image_path": "testsite/img/tent.svg",
+      "alt": "drawing",
+      "context": "Product review of backpacking shelters.",
+      "ground_truth": "inadequate",
+      "reason": "Placeholder word conveys nothing about the tent."
+    },
+    {
+      "id": "ALT-TEST-37",
+      "split": "test",
+      "image_path": "testsite/img/cart.svg",
+      "alt": "icon",
+      "context": "<a href='/cart'><img src='cart.svg'></a>",
+      "ground_truth": "inadequate",
+      "reason": "Generic 'icon' leaves purpose of control unknown."
+    },
+    {
+      "id": "ALT-TEST-38",
+      "split": "test",
+      "image_path": "testsite/img/send.svg",
+      "alt": "btn",
+      "context": "<button><img src='send.svg'></button>",
+      "ground_truth": "inadequate",
+      "reason": "Vague abbreviation gives no hint of button action."
+    },
+    {
+      "id": "ALT-TEST-39",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/submit.png",
+      "alt": "submit.png",
+      "context": "Form submit button.",
+      "ground_truth": "inadequate",
+      "reason": "Filename on submit button."
+    },
+    {
+      "id": "ALT-TEST-40",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/animated-tree.gif",
+      "alt": "tree.gif",
+      "context": "Children's storybook website.",
+      "ground_truth": "inadequate",
+      "reason": "Filename."
+    },
+    {
+      "id": "ALT-TEST-41",
+      "split": "test",
+      "image_path": "testsite/img/border.svg",
+      "alt": "Green geometric border ornament dividing main content",
+      "context": "Article layout divider.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Pure visual separator; clutter for screen readers."
+    },
+    {
+      "id": "ALT-TEST-42",
+      "split": "test",
+      "image_path": "testsite/img/border.svg",
+      "alt": "Dividing line",
+      "context": "Between footer and body.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Visual line should have alt=''."
+    },
+    {
+      "id": "ALT-TEST-43",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/decoration.png",
+      "alt": "Stylised abstract gold corner flourish",
+      "context": "Certificate border corner decoration.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Corner flourish adds no content."
+    },
+    {
+      "id": "ALT-TEST-44",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/decoration.png",
+      "alt": "Decorative pattern",
+      "context": "Card background graphic.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Card background is decorative."
+    },
+    {
+      "id": "ALT-TEST-45",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/spacer.gif",
+      "alt": "blank space",
+      "context": "HTML layout table margin.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Layout spacer should be silent to assistive tech."
+    },
+    {
+      "id": "ALT-TEST-46",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/spacer.gif",
+      "alt": "invisible spacer",
+      "context": "Navigation list separation.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Spacing element should be alt=''."
+    },
+    {
+      "id": "ALT-TEST-47",
+      "split": "test",
+      "image_path": "testsite/img/cart.svg",
+      "alt": "Shopping cart",
+      "context": "<a href='/cart'><img src='cart.svg'> Cart ($24.00)</a>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Adjacent link text already says 'Cart ($24.00)'; alt repeats it."
+    },
+    {
+      "id": "ALT-TEST-48",
+      "split": "test",
+      "image_path": "testsite/img/send.svg",
+      "alt": "Paper plane",
+      "context": "<button><img src='send.svg'> Send Inquiry</button>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Button is labelled by 'Send Inquiry'; icon is redundant."
+    },
+    {
+      "id": "ALT-TEST-49",
+      "split": "test",
+      "image_path": "testsite/img/share.svg",
+      "alt": "Social share",
+      "context": "<a href='#share'><img src='share.svg'> Share on Twitter</a>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Link text already provides accessible name."
+    },
+    {
+      "id": "ALT-TEST-50",
+      "split": "test",
+      "image_path": "testsite/img/campfire.svg",
+      "alt": "Campfire graphic",
+      "context": "<h1><img src='campfire.svg'> Campfire Safety Guidelines</h1>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Icon precedes heading text with the same concept."
+    },
+    {
+      "id": "ALT-TEST-51",
+      "split": "test",
+      "image_path": "testsite/img/tent.svg",
+      "alt": "Tent icon",
+      "context": "<h2><img src='tent.svg'> Camping Equipment Reviews</h2>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Purely decorative icon inside heading with full text."
+    },
+    {
+      "id": "ALT-TEST-52",
+      "split": "test",
+      "image_path": "testsite/img/logo.svg",
+      "alt": "Fernleaf Logo",
+      "context": "<a href='/'><img src='logo.svg'> Fernleaf Outdoor Supply</a>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Adjacent anchor text already reads 'Fernleaf Outdoor Supply'."
+    },
+    {
+      "id": "ALT-TEST-53",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/bbc-blocks-dark.png",
+      "alt": "BBC Blocks Logo",
+      "context": "<a href='/'><img src='bbc.png'> BBC Homepage</a>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Anchor text already contains full brand name."
+    },
+    {
+      "id": "ALT-TEST-54",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/important.png",
+      "alt": "Alert exclamation badge",
+      "context": "<div role='alert'><strong>Important:</strong> <img src='important.png'> Session expiring soon</div>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Adjacent text already states 'Important:'."
+    },
+    {
+      "id": "ALT-TEST-55",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/submit.png",
+      "alt": "Checkmark icon",
+      "context": "<button type='submit'><img src='submit.png'> Submit Application</button>",
+      "ground_truth": "should_be_decorative",
+      "reason": "Text 'Submit Application' fully labels the button."
+    },
+    {
+      "id": "ALT-TEST-56",
+      "split": "test",
+      "image_path": "testsite/img/lake.svg",
+      "alt": "Scenic lake landscape photograph",
+      "context": "<figure><img src='lake.svg'><figcaption>A tranquil turquoise lake nestled beneath rugged Cascade mountain peaks at sunrise.</figcaption></figure>",
+      "ground_truth": "should_be_decorative",
+      "reason": "The detailed figcaption directly below already describes the image in full; alt should be alt='' to avoid repetition."
+    },
+    {
+      "id": "ALT-TEST-57",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/animated-tree.gif",
+      "alt": "Blowing tree",
+      "context": "Ambient background animation behind site footer.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Background ambient visual fluff."
+    },
+    {
+      "id": "ALT-TEST-58",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/decoration.png",
+      "alt": "Border graphic",
+      "context": "Between columns in layout.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Layout separator."
+    },
+    {
+      "id": "ALT-TEST-59",
+      "split": "test",
+      "image_path": "testsite/img/border.svg",
+      "alt": "Divider",
+      "context": "Bottom of page footer divider.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Footer divider."
+    },
+    {
+      "id": "ALT-TEST-60",
+      "split": "test",
+      "image_path": "eval/govuk/assets/test_images/spacer.gif",
+      "alt": "spacer gif",
+      "context": "Spacer between button and text.",
+      "ground_truth": "should_be_decorative",
+      "reason": "Visual whitespace spacer."
+    }
+  ]
+}

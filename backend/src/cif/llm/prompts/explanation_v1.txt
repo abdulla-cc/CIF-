@@ -1,0 +1,12 @@
+You are an expert web accessibility auditor.
+Explain the following accessibility rule in plain, clear English for a non-technical website owner.
+
+Rule ID: {rule_id}
+Group: {group}
+Impact: {impact}
+Axe Help: {help_text}
+Documentation: {help_url}
+
+Provide:
+- summary: A clear 1-2 sentence explanation of what this issue is.
+- why_it_matters: A concise explanation of who this affects (e.g., screen reader users, keyboard-only users, people with low vision) and why it creates a barrier.

@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "date": "2026-11-23",
+    "split": "dev",
+    "model": "gemini-3.5-flash-lite",
+    "chromium": "158.0.8127.18",
+    "git": "a95357e"
+  },
+  "summary": {
+    "baseline": {
+      "total_items": 9,
+      "verified": 8,
+      "verification_rate": 0.889,
+      "by_status": {
+        "verified": 8,
+        "no_fix_proposed": 1
+      }
+    },
+    "single_shot": {
+      "total_items": 9,
+      "verified": 9,
+      "verification_rate": 1.0,
+      "by_status": {
+        "verified": 9
+      }
+    },
+    "with_retry": {
+      "total_items": 9,
+      "verified": 9,
+      "verification_rate": 1.0,
+      "by_status": {
+        "verified": 9
+      }
+    }
+  },
+  "by_rule": {
+    "autocomplete-valid": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "button-name": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "color-contrast": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "frame-title": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "heading-order": {
+      "total": 1,
+      "baseline_verified": 0,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "image-alt": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "label": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "link-name": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "select-name": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    }
+  },
+  "pages": {
+    "index.html": {
+      "violations_before": 4,
+      "after_baseline": 1,
+      "after_single_shot": 0,
+      "after_with_retry": 0
+    },
+    "contact.html": {
+      "violations_before": 4,
+      "after_baseline": 0,
+      "after_single_shot": 0,
+      "after_with_retry": 0
+    },
+    "gallery.html": {
+      "violations_before": 1,
+      "after_baseline": 0,
+      "after_single_shot": 0,
+      "after_with_retry": 0
+    }
+  },
+  "results": [
+    {
+      "page": "index.html",
+      "rule": "color-contrast",
+      "target": [
+        "#intro"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Increase the color contrast of the paragraph text to meet the minimum 4.5:1 ratio by changing its color to a darker shade (#595959).",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_style",
+            "selector": "#intro",
+            "property": "color",
+            "value": "#595959"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "index.html",
+      "rule": "heading-order",
+      "target": [
+        "#news-heading"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Heading levels should only increase by one. Replaced the h4 element with an appropriate h2 heading level.",
+      "patch": {
+        "operations": [
+          {
+            "op": "replace_html",
+            "selector": "#news-heading",
+            "html": "<h2 id=\"news-heading\">Latest news</h2>"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "index.html",
+      "rule": "image-alt",
+      "target": [
+        "#logo"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add a descriptive alt attribute to the logo image to ensure it is accessible to screen readers.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#logo",
+            "name": "alt",
+            "value": "Company Logo"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "index.html",
+      "rule": "link-name",
+      "target": [
+        "#cart-link"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "The cart link has no discernible text or aria-label for screen readers. Adding an aria-label provides an accessible name.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#cart-link",
+            "name": "aria-label",
+            "value": "Shopping Cart"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "contact.html",
+      "rule": "autocomplete-valid",
+      "target": [
+        "#phone"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "The autocomplete attribute value 'nope-tel' is not a valid standard autocomplete token. It should be corrected to 'tel' for telephone input fields.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#phone",
+            "name": "autocomplete",
+            "value": "tel"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "contact.html",
+      "rule": "button-name",
+      "target": [
+        "#send-btn"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Provide a discernible text name for the submit button by adding an aria-label attribute.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#send-btn",
+            "name": "aria-label",
+            "value": "Send Message"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "contact.html",
+      "rule": "label",
+      "target": [
+        "#email"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add an explicit aria-label to the email input to satisfy form accessibility requirements since no visible label is present.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#email",
+            "name": "aria-label",
+            "value": "Email"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "contact.html",
+      "rule": "select-name",
+      "target": [
+        "#topic"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add an aria-label attribute to the select element to provide a clear accessible name since there is no associated label element.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#topic",
+            "name": "aria-label",
+            "value": "Topic"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "gallery.html",
+      "rule": "frame-title",
+      "target": [
+        "#store-map"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add a descriptive title attribute to the iframe to satisfy accessibility requirements for frames.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#store-map",
+            "name": "title",
+            "value": "Store Location Map"
+          }
+        ]
+      },
+      "retried": false
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "meta": {
+    "date": "2026-11-23",
+    "split": "heldout",
+    "model": "gemini-3.5-flash-lite",
+    "chromium": "158.0.8127.18",
+    "git": "0453dda"
+  },
+  "summary": {
+    "baseline": {
+      "total_items": 13,
+      "verified": 12,
+      "verification_rate": 0.923,
+      "by_status": {
+        "verified": 12,
+        "no_fix_proposed": 1
+      }
+    },
+    "single_shot": {
+      "total_items": 13,
+      "verified": 13,
+      "verification_rate": 1.0,
+      "by_status": {
+        "verified": 13
+      }
+    },
+    "with_retry": {
+      "total_items": 13,
+      "verified": 13,
+      "verification_rate": 1.0,
+      "by_status": {
+        "verified": 13
+      }
+    }
+  },
+  "by_rule": {
+    "aria-hidden-focus": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "aria-valid-attr-value": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "button-name": {
+      "total": 2,
+      "baseline_verified": 2,
+      "single_shot_verified": 2,
+      "with_retry_verified": 2
+    },
+    "color-contrast": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "document-title": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "empty-heading": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "html-has-lang": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "image-alt": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "input-image-alt": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "link-name": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "list": {
+      "total": 1,
+      "baseline_verified": 0,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    },
+    "tabindex": {
+      "total": 1,
+      "baseline_verified": 1,
+      "single_shot_verified": 1,
+      "with_retry_verified": 1
+    }
+  },
+  "pages": {
+    "blog.html": {
+      "violations_before": 5,
+      "after_baseline": 1,
+      "after_single_shot": 0,
+      "after_with_retry": 0
+    },
+    "pricing.html": {
+      "violations_before": 4,
+      "after_baseline": 0,
+      "after_single_shot": 0,
+      "after_with_retry": 0
+    },
+    "about.html": {
+      "violations_before": 4,
+      "after_baseline": 0,
+      "after_single_shot": 0,
+      "after_with_retry": 0
+    }
+  },
+  "results": [
+    {
+      "page": "blog.html",
+      "rule": "color-contrast",
+      "target": [
+        "#byline"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Increase color contrast of the byline text by setting a darker color that meets the 4.5:1 ratio requirement against the light background.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_style",
+            "selector": "#byline",
+            "property": "color",
+            "value": "#595959"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "blog.html",
+      "rule": "html-has-lang",
+      "target": [
+        "html"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add a lang attribute to the html element to specify the language of the document for screen readers.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "html",
+            "name": "lang",
+            "value": "en"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "blog.html",
+      "rule": "image-alt",
+      "target": [
+        "#blog-hero"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add alternative text to the image so that screen readers can describe the hero image.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#blog-hero",
+            "name": "alt",
+            "value": "Campfire illustration"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "blog.html",
+      "rule": "link-name",
+      "target": [
+        "#share-link"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "The link has no visible text and contains only an image with an empty alt attribute, leaving it without discernible text for screen reader users. Adding an aria-label provides the necessary accessible name.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#share-link",
+            "name": "aria-label",
+            "value": "Share"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "blog.html",
+      "rule": "list",
+      "target": [
+        "#tips-list"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "List elements (ul/ol) must only directly contain li, script, or template elements. Replacing the list contents to wrap the text nodes in li elements instead of divs.",
+      "patch": {
+        "operations": [
+          {
+            "op": "replace_html",
+            "selector": "#tips-list",
+            "html": "<ul id=\"tips-list\"><li>Pack warm layers, even in summer.</li><li>Bring a headlamp and spare batteries.</li><li>Pitch your tent before dark.</li></ul>"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "pricing.html",
+      "rule": "aria-hidden-focus",
+      "target": [
+        "#team-link"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Remove the aria-hidden attribute from the focusable link so that it is not hidden from assistive technologies while being focusable.",
+      "patch": {
+        "operations": [
+          {
+            "op": "remove_attribute",
+            "selector": "#team-link",
+            "name": "aria-hidden"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "pricing.html",
+      "rule": "aria-valid-attr-value",
+      "target": [
+        "#faq-toggle"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "ARIA attribute aria-expanded must have a valid value of either 'true' or 'false', not 'yes'.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#faq-toggle",
+            "name": "aria-expanded",
+            "value": "false"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "pricing.html",
+      "rule": "button-name",
+      "target": [
+        "#compare-btn"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add an aria-label to the compare button so screen readers can announce its purpose.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#compare-btn",
+            "name": "aria-label",
+            "value": "Compare plans"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "pricing.html",
+      "rule": "button-name",
+      "target": [
+        "#share-btn"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add an aria-label to the share button so screen readers can announce its purpose.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#share-btn",
+            "name": "aria-label",
+            "value": "Share page"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "about.html",
+      "rule": "document-title",
+      "target": [
+        "html"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add a descriptive title element to the document to aid in navigation and satisfy accessibility requirements.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_title",
+            "title": "About Us"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "about.html",
+      "rule": "empty-heading",
+      "target": [
+        "#h-updates"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Add visible text content to the empty heading to make it accessible to screen readers.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_text",
+            "selector": "#h-updates",
+            "text": "Updates"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "about.html",
+      "rule": "input-image-alt",
+      "target": [
+        "#nl-submit"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Provide alternative text for the image input button using an aria-label so that screen reader users understand its purpose.",
+      "patch": {
+        "operations": [
+          {
+            "op": "set_attribute",
+            "selector": "#nl-submit",
+            "name": "aria-label",
+            "value": "Subscribe"
+          }
+        ]
+      },
+      "retried": false
+    },
+    {
+      "page": "about.html",
+      "rule": "tabindex",
+      "target": [
+        "#careers-link"
+      ],
+      "status": "verified",
+      "detail": null,
+      "explanation": "Remove the positive tabindex attribute to ensure natural keyboard navigation order.",
+      "patch": {
+        "operations": [
+          {
+            "op": "remove_attribute",
+            "selector": "#careers-link",
+            "name": "tabindex"
+          }
+        ]
+      },
+      "retried": false
+    }
+  ]
+}

@@ -9,12 +9,14 @@ Surrounding context (captions, headings, container):
 
 Image purpose rules:
 1. "good": The alt text accurately, concisely, and meaningfully conveys the essential visual information or purpose of the image. For logos, it names the entity.
+   IMPORTANT FOR DECORATIVE IMAGES: If an image is purely decorative AND its current alt text is already empty or "" (or "(empty)"), the verdict is "good" because it is already correctly implemented according to WCAG!
 2. "inadequate": The alt text fails to adequately describe the image. Examples:
    - A raw filename (e.g., "IMG_2041.jpg", "photo.png").
    - A vague placeholder (e.g., "image", "photo", "pic", "icon").
-   - Inaccurate or missing key details that a visually impaired user needs.
+   - Inaccurate descriptions (e.g., wrong subject, wrong color, or incorrect pose).
+   - Missing key visual details that a visually impaired user needs.
    - Redundant prefixes like "photo of" or "image of".
-3. "should_be_decorative": The image is purely decorative, visual eye-candy, or redundant with adjacent text (e.g., decorative borders, spacer graphics, ambient background patterns). It conveys no distinct information and should be marked with alt="" so screen readers ignore it.
+3. "should_be_decorative": The image is purely decorative, visual eye-candy, layout spacing, or redundant with adjacent text (e.g., decorative borders, spacer graphics, ambient background patterns). It conveys no distinct information BUT currently has non-empty alt text. It should be changed to alt="" so screen readers ignore it.
 
 Evaluate the image and provide:
 - verdict: Exactly one of "good", "inadequate", or "should_be_decorative".

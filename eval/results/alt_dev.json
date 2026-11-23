@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "date": "2026-11-23",
+    "split": "dev",
+    "model": "gemini-3.5-flash-lite",
+    "git": "842283f-dirty"
+  },
+  "baseline": {
+    "total": 20,
+    "correct": 17,
+    "accuracy": 0.85,
+    "accuracy_95ci": [
+      0.64,
+      0.948
+    ],
+    "macro_f1": 0.849,
+    "confusion_matrix": {
+      "good": {
+        "good": 7,
+        "inadequate": 0,
+        "should_be_decorative": 0
+      },
+      "inadequate": {
+        "good": 1,
+        "inadequate": 6,
+        "should_be_decorative": 0
+      },
+      "should_be_decorative": {
+        "good": 2,
+        "inadequate": 0,
+        "should_be_decorative": 4
+      }
+    },
+    "per_class": {
+      "good": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.824
+      },
+      "inadequate": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.857,
+        "f1": 0.923
+      },
+      "should_be_decorative": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8
+      }
+    }
+  },
+  "vision_judge": {
+    "total": 20,
+    "correct": 20,
+    "accuracy": 1.0,
+    "accuracy_95ci": [
+      0.839,
+      1.0
+    ],
+    "macro_f1": 1.0,
+    "confusion_matrix": {
+      "good": {
+        "good": 7,
+        "inadequate": 0,
+        "should_be_decorative": 0
+      },
+      "inadequate": {
+        "good": 0,
+        "inadequate": 7,
+        "should_be_decorative": 0
+      },
+      "should_be_decorative": {
+        "good": 0,
+        "inadequate": 0,
+        "should_be_decorative": 6
+      }
+    },
+    "per_class": {
+      "good": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inadequate": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "should_be_decorative": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "ALT-DEV-01",
+      "image": "eval/govuk/assets/test_images/red_panda.jpg",
+      "alt": "A red panda standing on the forest ground near a tree",
+      "context": "Article about endangered red pandas in the Himalayas.",
+      "ground_truth": "good",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Alt text appears descriptive."
+      },
+      "vision": {
+        "verdict": "good",
+        "reason": "The alt text accurately describes the subject and setting of the image, fitting well within the context of an article about endangered red pandas.",
+        "suggested_alt": null
+      }
+    },
+    {
+      "id": "ALT-DEV-02",
+      "image": "eval/govuk/assets/test_images/bat.jpg",
+      "alt": "A brown long-eared bat in flight with spread wings",
+      "context": "Field guide to British bat species.",
+      "ground_truth": "good",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Alt text appears descriptive."
+      },
+      "vision": {
+        "verdict": "good",
+        "reason": "The alt text accurately and concisely describes the subject and action shown in the image within the context of a field guide.",
+        "suggested_alt": null
+      }
+    },
+    {
+      "id": "ALT-DEV-03",
+      "image": "eval/govuk/assets/test_images/bbc-blocks-dark.png",
+      "alt": "BBC",
+      "context": "Header logo linking to the BBC homepage.",
+      "ground_truth": "good",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Alt text appears descriptive."
+      },
+      "vision": {
+        "verdict": "good",
+        "reason": "The alt text correctly identifies the logo and its purpose as a link to the BBC homepage without being overly verbose.",
+        "suggested_alt": null
+      }
+    },
+    {
+      "id": "ALT-DEV-04",
+      "image": "testsite/img/campfire.svg",
+      "alt": "Stylised orange campfire with two crossed logs",
+      "context": "Outdoor camping safety guide.",
+      "ground_truth": "good",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Alt text appears descriptive."
+      },
+      "vision": {
+        "verdict": "good",
+        "reason": "The current alt text accurately describes the main visual elements of the image, including the stylized campfire, the logs, and its relevance to the camping safety guide.",
+        "suggested_alt": null
+      }
+    },
+    {
+      "id": "ALT-DEV-05",
+      "image": "testsite/img/tent.svg",
+      "alt": "Orange A-frame camping tent pitched on green grass",
+      "context": "Gear checklist for beginner backpackers.",
+      "ground_truth": "good",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Alt text appears descriptive."
+      },
+      "vision": {
+        "verdict": "good",
+        "reason": "The alt text accurately describes the graphic of an orange A-frame tent on green grass, which fits well with the gear checklist context.",
+        "suggested_alt": null
+      }
+    },
+    {
+      "id": "ALT-DEV-06",
+      "image": "eval/govuk/assets/test_images/submit.png",
+      "alt": "Submit form",
+      "context": "<input type='image' src='submit.png'> at bottom of inquiry form.",
+      "ground_truth": "good",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Alt text appears descriptive."
+      },
+      "vision": {
+        "verdict": "good",
+        "reason": "The alt text accurately conveys the function and visible text of the image used as an input submit button.",
+        "suggested_alt": null
+      }
+    },
+    {
+      "id": "ALT-DEV-07",
+      "image": "testsite/img/border.svg",
+      "alt": "",
+      "context": "Horizontal decorative rule between blog sections.",
+      "ground_truth": "good",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Decorative image correctly marked with empty alt text."
+      },
+      "vision": {
+        "verdict": "good",
+        "reason": "The image is purely decorative as a horizontal rule between blog sections and its alt text is already correctly left empty.",
+        "suggested_alt": null
+      }
+    },
+    {
+      "id": "ALT-DEV-08",
+      "image": "eval/govuk/assets/test_images/red_panda.jpg",
+      "alt": "photo",
+      "context": "Wildlife photography showcase.",
+      "ground_truth": "inadequate",
+      "baseline": {
+        "verdict": "inadequate",
+        "reason": "Alt text uses a generic placeholder word ('photo')."
+      },
+      "vision": {
+        "verdict": "inadequate",
+        "reason": "The alt text 'photo' is a vague placeholder that provides no information about the image content. A descriptive alt text should identify the subject of the wildlife photograph.",
+        "suggested_alt": "A red panda walking near a tree trunk on a dirt ground."
+      }
+    },
+    {
+      "id": "ALT-DEV-09",
+      "image": "eval/govuk/assets/test_images/bat.jpg",
+      "alt": "IMG_4901.jpg",
+      "context": "Research paper on nocturnal mammals.",
+      "ground_truth": "inadequate",
+      "baseline": {
+        "verdict": "inadequate",
+        "reason": "Alt text appears to be a raw file name ('IMG_4901.jpg')."
+      },
+      "vision": {
+        "verdict": "inadequate",
+        "reason": "The current alt text is a raw filename which provides no descriptive value for users relying on screen readers. A descriptive alternative is needed to convey the subject of the research paper.",
+        "suggested_alt": "A bat in mid-flight with its wings fully spread against a black background."
+      }
+    },
+    {
+      "id": "ALT-DEV-10",
+      "image": "eval/govuk/assets/test_images/sale.jpg",
+      "alt": "image.jpg",
+      "context": "Special offers banner on shop homepage.",
+      "ground_truth": "inadequate",
+      "baseline": {
+        "verdict": "inadequate",
+        "reason": "Alt text appears to be a raw file name ('image.jpg')."
+      },
+      "vision": {
+        "verdict": "inadequate",
+        "reason": "The current alt text is just a filename, which fails to convey any of the promotional information shown in the banner. An appropriate alt text must include the text content of the banner for screen reader users.",
+        "suggested_alt": "25% off Gifts, Clothing, Stationery, General Books. Sale does not include Textbooks and Graduation frames, rings and electronics."
+      }
+    },
+    {
+      "id": "ALT-DEV-11",
+      "image": "testsite/img/logo.svg",
+      "alt": "logo",
+      "context": "Site header navigation.",
+      "ground_truth": "inadequate",
+      "baseline": {
+        "verdict": "inadequate",
+        "reason": "Alt text uses a generic placeholder word ('logo')."
+      },
+      "vision": {
+        "verdict": "inadequate",
+        "reason": "The current alt text 'logo' is too generic and fails to identify the specific brand name shown in the image.",
+        "suggested_alt": "Fernleaf"
+      }
+    },
+    {
+      "id": "ALT-DEV-12",
+      "image": "testsite/img/lake.svg",
+      "alt": "graphic",
+      "context": "Scenic destinations in Washington State.",
+      "ground_truth": "inadequate",
+      "baseline": {
+        "verdict": "inadequate",
+        "reason": "Alt text uses a generic placeholder word ('graphic')."
+      },
+      "vision": {
+        "verdict": "inadequate",
+        "reason": "The current alt text 'graphic' is a generic placeholder that fails to describe the actual content of the image. A descriptive alt text is needed to convey the scenic illustration of mountains, water, and sun.",
+        "suggested_alt": "Illustration of green mountains and a sun over blue water"
+      }
+    },
+    {
+      "id": "ALT-DEV-13",
+      "image": "eval/govuk/assets/test_images/important.png",
+      "alt": "badge",
+      "context": "Warning box above payment details.",
+      "ground_truth": "inadequate",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Alt text appears descriptive."
+      },
+      "vision": {
+        "verdict": "inadequate",
+        "reason": "The alt text 'badge' is too vague and does not convey the warning nature of the exclamation mark icon. A more descriptive alt text is needed to inform screen reader users of the warning context.",
+        "suggested_alt": "Warning"
+      }
+    },
+    {
+      "id": "ALT-DEV-14",
+      "image": "testsite/img/cart.svg",
+      "alt": "cart.svg",
+      "context": "Shopping cart link with no adjacent text.",
+      "ground_truth": "inadequate",
+      "baseline": {
+        "verdict": "inadequate",
+        "reason": "Alt text appears to be a raw file name ('cart.svg')."
+      },
+      "vision": {
+        "verdict": "inadequate",
+        "reason": "The current alt text is a raw filename which is unhelpful for screen reader users. Since this image functions as a link without adjacent text, it needs a descriptive label indicating its purpose.",
+        "suggested_alt": "Shopping cart"
+      }
+    },
+    {
+      "id": "ALT-DEV-15",
+      "image": "testsite/img/border.svg",
+      "alt": "Decorative floral border line",
+      "context": "Visual line separating two paragraphs.",
+      "ground_truth": "should_be_decorative",
+      "baseline": {
+        "verdict": "should_be_decorative",
+        "reason": "Image appears to be decorative based on 'testsite/img/border.svg', but has non-empty alt text."
+      },
+      "vision": {
+        "verdict": "should_be_decorative",
+        "reason": "This image serves as a purely visual separator between paragraphs and carries no essential informational content. Because it currently has descriptive alt text, it should be marked as decorative with an empty alt attribute.",
+        "suggested_alt": ""
+      }
+    },
+    {
+      "id": "ALT-DEV-16",
+      "image": "eval/govuk/assets/test_images/decoration.png",
+      "alt": "Swirly decorative flourish graphic",
+      "context": "Page header background ornament.",
+      "ground_truth": "should_be_decorative",
+      "baseline": {
+        "verdict": "should_be_decorative",
+        "reason": "Image appears to be decorative based on 'eval/govuk/assets/test_images/decoration.png', but has non-empty alt text."
+      },
+      "vision": {
+        "verdict": "should_be_decorative",
+        "reason": "The image is a purely decorative background ornament providing no unique content and should be hidden from screen readers.",
+        "suggested_alt": ""
+      }
+    },
+    {
+      "id": "ALT-DEV-17",
+      "image": "eval/govuk/assets/test_images/spacer.gif",
+      "alt": "Transparent spacer gif",
+      "context": "Table cell layout padding.",
+      "ground_truth": "should_be_decorative",
+      "baseline": {
+        "verdict": "should_be_decorative",
+        "reason": "Image appears to be decorative based on 'eval/govuk/assets/test_images/spacer.gif', but has non-empty alt text."
+      },
+      "vision": {
+        "verdict": "should_be_decorative",
+        "reason": "This is a spacer image used purely for layout padding and contains no informative content. Therefore, it should have an empty alt attribute so screen readers ignore it.",
+        "suggested_alt": ""
+      }
+    },
+    {
+      "id": "ALT-DEV-18",
+      "image": "testsite/img/send.svg",
+      "alt": "Paper airplane icon",
+      "context": "<button> <img src='send.svg'> Send message </button>",
+      "ground_truth": "should_be_decorative",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Alt text appears descriptive."
+      },
+      "vision": {
+        "verdict": "should_be_decorative",
+        "reason": "The image acts as a purely decorative icon inside a button that already contains the text 'Send message', making the icon redundant to screen reader users.",
+        "suggested_alt": ""
+      }
+    },
+    {
+      "id": "ALT-DEV-19",
+      "image": "testsite/img/share.svg",
+      "alt": "Share icon",
+      "context": "<a href='#share'> <img src='share.svg'> Share article </a>",
+      "ground_truth": "should_be_decorative",
+      "baseline": {
+        "verdict": "good",
+        "reason": "Alt text appears descriptive."
+      },
+      "vision": {
+        "verdict": "should_be_decorative",
+        "reason": "The share icon is accompanied by the visible text 'Share article' inside the same link, making the icon purely decorative and redundant. It should have an empty alt attribute to prevent screen readers from announcing redundant information.",
+        "suggested_alt": ""
+      }
+    },
+    {
+      "id": "ALT-DEV-20",
+      "image": "eval/govuk/assets/test_images/spacer.gif",
+      "alt": "spacer",
+      "context": "Between navigation menu items for spacing.",
+      "ground_truth": "should_be_decorative",
+      "baseline": {
+        "verdict": "should_be_decorative",
+        "reason": "Image appears to be decorative based on 'eval/govuk/assets/test_images/spacer.gif', but has non-empty alt text."
+      },
+      "vision": {
+        "verdict": "should_be_decorative",
+        "reason": "The image is used purely for layout spacing between navigation items and should be ignored by screen readers.",
+        "suggested_alt": ""
+      }
+    }
+  ]
+}

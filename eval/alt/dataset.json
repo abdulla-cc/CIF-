@@ -21,7 +21,7 @@
       "id": "ALT-DEV-01",
       "split": "dev",
       "image_path": "eval/govuk/assets/test_images/red_panda.jpg",
-      "alt": "A red panda resting in a tree",
+      "alt": "A red panda standing on the forest ground near a tree",
       "context": "Article about endangered red pandas in the Himalayas.",
       "ground_truth": "good",
       "reason": "Accurately describes the subject and setting."
@@ -30,7 +30,7 @@
       "id": "ALT-DEV-02",
       "split": "dev",
       "image_path": "eval/govuk/assets/test_images/bat.jpg",
-      "alt": "Brown long-eared bat roosting upside down",
+      "alt": "A brown long-eared bat in flight with spread wings",
       "context": "Field guide to British bat species.",
       "ground_truth": "good",
       "reason": "Identifies species and key posture."
@@ -57,7 +57,7 @@
       "id": "ALT-DEV-05",
       "split": "dev",
       "image_path": "testsite/img/tent.svg",
-      "alt": "Green A-frame camping tent pitched on grass",
+      "alt": "Orange A-frame camping tent pitched on green grass",
       "context": "Gear checklist for beginner backpackers.",
       "ground_truth": "good",
       "reason": "Describes the tent shape and colour."
@@ -210,7 +210,7 @@
       "id": "ALT-TEST-02",
       "split": "test",
       "image_path": "eval/govuk/assets/test_images/bat.jpg",
-      "alt": "Close-up of a brown bat hanging inverted against a wooden wall",
+      "alt": "A brown long-eared bat photographed flying with wings spread",
       "context": "Wildlife conservation report.",
       "ground_truth": "good",
       "reason": "Provides specific visual details relevant to the report."
@@ -264,7 +264,7 @@
       "id": "ALT-TEST-08",
       "split": "test",
       "image_path": "testsite/img/tent.svg",
-      "alt": "Illustration of a green dome tent",
+      "alt": "Illustration of an orange A-frame tent",
       "context": "Camping equipment rentals catalog.",
       "ground_truth": "good",
       "reason": "Concise description of the product icon."

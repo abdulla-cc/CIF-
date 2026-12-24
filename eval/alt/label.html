@@ -11,6 +11,7 @@
   #alt { font-size: 1.15rem; background: #f2f4f6; padding: .4rem .6rem; }
   button { font: inherit; padding: .5rem .9rem; margin: 0 .4rem .4rem 0; border: 2px solid #12507a; background: #fff; color: #0b3d5c; border-radius: 4px; cursor: pointer; }
   button[aria-pressed="true"] { background: #0b3d5c; color: #fff; }
+  #feedback:not(:empty) { border: 2px solid #12507a; padding: .5rem .7rem; }
   textarea { width: 100%; font: inherit; }
 </style>
 </head>
@@ -19,10 +20,10 @@
   <h1>Alt-text labelling</h1>
   <details open>
     <summary>How to decide</summary>
+    <p>Always read <b>Context on the page</b> first. Then ask:</p>
     <ol>
-      <li><b>Good</b>: in this context, someone who cannot see the image gets what they need. Empty alt on a purely decorative image is also good.</li>
-      <li><b>Inadequate</b>: the image matters here, but the alt is wrong, vague, a file name, or misses what matters.</li>
-      <li><b>Should be decorative</b>: the image adds nothing here (decoration, or it repeats nearby text) but has non-empty alt.</li>
+      <li><b>Would the page lose anything if this picture disappeared?</b> No, because it is a background or repeats words beside it: press 3. (If its alt text is already empty, press 1: that is correct.) Yes, for example because the page is about what is shown: go to question 2.</li>
+      <li><b>Is the text true, and does it say what this page needs?</b> Yes: press 1. No, it is wrong, too vague, a file name or empty: press 2.</li>
     </ol>
     <p>Judge what you see. Keys 1, 2 and 3 pick an answer; the left and right arrows move.</p>
   </details>
@@ -37,6 +38,7 @@
     <button data-label="inadequate">2 Inadequate</button>
     <button data-label="should_be_decorative">3 Should be decorative</button>
   </div>
+  <p id="feedback" role="status"></p>
   <label for="reason">Why? (optional, useful for close calls)</label>
   <textarea id="reason" rows="2"></textarea>
   <p>
@@ -47,9 +49,11 @@
 <script>
   // Open with ?pass=2 for the second labelling round; it starts empty so round one cannot influence it.
   const pass = new URLSearchParams(location.search).get("pass") || "1";
+  const practice = pass === "practice";  // shows answers and reasons; never used as data
   const key = "cif-alt-labels-v2-pass" + pass;
   const labels = JSON.parse(localStorage.getItem(key) || "{}");
   const $ = id => document.getElementById(id);
+  const names = { good: "Good", inadequate: "Inadequate", should_be_decorative: "Should be decorative" };
   let items = [], at = 0;
   const store = () => localStorage.setItem(key, JSON.stringify(labels));
   function show() {
@@ -60,10 +64,19 @@
     $("reason").value = mine.reason || "";
     document.querySelectorAll("[data-label]").forEach(b => b.setAttribute("aria-pressed", b.dataset.label === mine.label));
     const done = items.filter(i => labels[i.id]?.label).length;
-    $("progress").textContent = `Pass ${pass}: item ${at + 1} of ${items.length}, ${done} labelled`;
+    $("progress").textContent = `${practice ? "Practice" : "Pass " + pass}: item ${at + 1} of ${items.length}, ${done} labelled`;
+    $("feedback").textContent = practice && mine.label
+      ? (mine.label === item.answer ? "Yes. " : `Not quite. The answer is "${names[item.answer]}". `) + item.why : "";
+    if (practice && done === items.length) {
+      const right = items.filter(i => labels[i.id].label === i.answer).length;
+      $("feedback").textContent += ` Finished: ${right} of ${items.length} right.`;
+    }
   }
   const move = step => { at = Math.min(items.length - 1, Math.max(0, at + step)); show(); };
-  function pick(label) { labels[items[at].id] = { ...labels[items[at].id], label }; store(); show(); }
+  function pick(label) {
+    if (practice && labels[items[at].id]?.label) return;  // the first answer counts
+    labels[items[at].id] = { ...labels[items[at].id], label }; store(); show();
+  }
   document.querySelectorAll("[data-label]").forEach(b => b.onclick = () => pick(b.dataset.label));
   $("reason").oninput = e => { labels[items[at].id] = { ...labels[items[at].id], reason: e.target.value }; store(); };
   $("prev").onclick = () => move(-1);
@@ -83,7 +96,9 @@
     if (e.key === "ArrowRight") move(1);
     if (e.key === "ArrowLeft") move(-1);
   });
-  fetch("to_label.json").then(r => r.json()).then(d => {
+  $("save").hidden = practice;
+  if (practice) localStorage.removeItem(key), Object.keys(labels).forEach(k => delete labels[k]);
+  fetch(practice ? "practice.json" : "to_label.json").then(r => r.json()).then(d => {
     items = d;
     at = Math.max(0, items.findIndex(i => !labels[i.id]?.label));  // resume where you stopped
     show();

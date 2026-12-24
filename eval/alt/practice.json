@@ -1,0 +1,98 @@
+[
+  {
+    "id": "PRACTICE-01",
+    "image": "practice/red_panda.jpg",
+    "alt": "Red panda walking past a tree trunk",
+    "context": "Zoo page about its red pandas.",
+    "answer": "good",
+    "why": "The page is about red pandas, so the picture matters. The text is true and tells you what is shown."
+  },
+  {
+    "id": "PRACTICE-02",
+    "image": "practice/red_panda.jpg",
+    "alt": "Red panda walking past a tree trunk",
+    "context": "Faint background behind a bank's login form.",
+    "answer": "should_be_decorative",
+    "why": "Same picture, same text, different page. The bank page loses nothing without it, so a screen reader should skip it."
+  },
+  {
+    "id": "PRACTICE-03",
+    "image": "practice/red_panda.jpg",
+    "alt": "Fox walking past a tree trunk",
+    "context": "Zoo page about its red pandas.",
+    "answer": "inadequate",
+    "why": "The picture matters, but the text is untrue: this is not a fox."
+  },
+  {
+    "id": "PRACTICE-04",
+    "image": "practice/sale.jpg",
+    "alt": "Banner",
+    "context": "Shop home page. The discount appears only in this picture.",
+    "answer": "inadequate",
+    "why": "The picture matters, and the text leaves out the one thing people need: 25% off and what it covers."
+  },
+  {
+    "id": "PRACTICE-05",
+    "image": "practice/sale.jpg",
+    "alt": "25% off gifts, clothing, stationery and general books",
+    "context": "Shop home page. The discount appears only in this picture.",
+    "answer": "good",
+    "why": "It gives the information the picture gives. It does not need to describe colours or layout."
+  },
+  {
+    "id": "PRACTICE-06",
+    "image": "practice/bat.jpg",
+    "alt": "Bat in flight",
+    "context": "Photo with a visible caption directly under it: 'Bat in flight'.",
+    "answer": "should_be_decorative",
+    "why": "The caption already says it. With this text, a screen reader says the same words twice."
+  },
+  {
+    "id": "PRACTICE-07",
+    "image": "practice/bat.jpg",
+    "alt": "Animal",
+    "context": "Identification guide that helps readers recognise a bat by its ears and wings.",
+    "answer": "inadequate",
+    "why": "True, but far too vague for a page about recognising bats. True is not enough: it must do the job on this page."
+  },
+  {
+    "id": "PRACTICE-08",
+    "image": "practice/border.svg",
+    "alt": "",
+    "context": "Wavy line between two sections of an article.",
+    "answer": "good",
+    "why": "The line is only decoration, and its alt text is already empty. That is exactly right, so nothing needs changing."
+  },
+  {
+    "id": "PRACTICE-09",
+    "image": "practice/tent.svg",
+    "alt": "tent.svg",
+    "context": "Shop page selling this tent.",
+    "answer": "inadequate",
+    "why": "The page is about the tent, so the picture matters. A file name is not a description."
+  },
+  {
+    "id": "PRACTICE-10",
+    "image": "practice/lake.svg",
+    "alt": "",
+    "context": "Hiking page. This is the only picture of the lake the walk leads to.",
+    "answer": "inadequate",
+    "why": "Empty text tells a screen reader to skip the picture, but here it shows something the page needs."
+  },
+  {
+    "id": "PRACTICE-11",
+    "image": "practice/campfire.svg",
+    "alt": "Campfire",
+    "context": "Small picture beside the link 'Campfire recipes'.",
+    "answer": "should_be_decorative",
+    "why": "The link already says campfire. The picture only makes the menu look nicer."
+  },
+  {
+    "id": "PRACTICE-12",
+    "image": "practice/tent.svg",
+    "alt": "Orange tent pitched on grass",
+    "context": "Shop page selling this tent.",
+    "answer": "good",
+    "why": "The page is about the tent, and the text describes it correctly."
+  }
+]

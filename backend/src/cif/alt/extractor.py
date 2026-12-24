@@ -1,6 +1,8 @@
 """Extract images and their context from a live page DOM with safety and resource caps."""
 
 from dataclasses import dataclass
+
+from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Page
 
 MAX_PAGE_IMAGES = 8
@@ -87,8 +89,7 @@ def extract_page_images(
                     height=item["height"],
                 )
             )
-        except Exception:
-            # If screenshot fails (e.g. off-screen detached), continue
+        except PlaywrightError:  # element detached, off-screen or timed out: skip this image only
             continue
 
     return results

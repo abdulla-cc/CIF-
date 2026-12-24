@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from cif.llm.base import Client, LLMError
+from cif.llm.base import Client
 
 PROMPT_FILE = Path(__file__).parent / "prompts" / "judge_v1.txt"
 PROMPT_TEMPLATE = PROMPT_FILE.read_text(encoding="utf-8")

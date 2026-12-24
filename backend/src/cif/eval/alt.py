@@ -5,7 +5,6 @@ import json
 import math
 import subprocess
 from datetime import date
-from pathlib import Path
 
 from cif.alt.baseline import baseline_judge_alt
 from cif.alt.judge import judge_alt
@@ -180,7 +179,7 @@ def print_report(out: dict) -> None:
     print(f"{'Metric':20} {'Baseline':>18} {'Vision Judge':>20}")
     print("-" * 65)
     print(f"{'Accuracy':20} {b['accuracy']:>18.1%} {v['accuracy']:>20.1%}")
-    print(f"{'95% CI':20} {str(b['accuracy_95ci']):>18} {str(v['accuracy_95ci']):>20}")
+    print(f"{'95% CI':20} {b['accuracy_95ci']!s:>18} {v['accuracy_95ci']!s:>20}")
     print(f"{'Macro F1':20} {b['macro_f1']:>18.3f} {v['macro_f1']:>20.3f}")
     print("-" * 65)
     print("\nPer-Class Breakdown (Precision / Recall / F1):")

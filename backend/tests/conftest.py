@@ -11,9 +11,10 @@ def site_url():
         yield url
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def browser():
-    """Shared Chromium browser instance for the test session."""
+    """Chromium for one test module. Module scope, not session: a Playwright instance left open
+    across modules breaks every later test that starts its own (sync API inside a running loop)."""
     with sync_playwright() as playwright:
         b = playwright.chromium.launch()
         yield b

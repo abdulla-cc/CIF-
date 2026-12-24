@@ -27,6 +27,20 @@ IDENTIFY_JS = """async (options) => {
   }));
 }"""
 
+# Baseline runs: mark each flagged element so the same element is recognised in the next run.
+# axe's selectors are not identities: plain "button" can name a different button each time.
+PROBE_JS = """async (options) => {
+  window.__cifNextProbe ??= 0;
+  const result = await axe.run(document, options);
+  return result.violations.flatMap(v => v.nodes.map(n => {
+    const target = JSON.stringify(n.target);
+    const el = n.target.length === 1 ? document.querySelector(n.target[0]) : null;
+    if (!el) return [v.id, target, target];
+    el.dataset.cifProbe ??= String(window.__cifNextProbe++);
+    return [v.id, "p" + el.dataset.cifProbe, target];
+  }));
+}"""
+
 STAMP_JS = """(stamps) => {
   for (const [target, id] of stamps) {
     const el = document.querySelector(JSON.parse(target)[0]);
@@ -45,16 +59,27 @@ def _identify(page) -> set[tuple[str, str]]:
     return {tuple(x) for x in page.evaluate(IDENTIFY_JS, RUN_OPTIONS)}
 
 
-def verify(browser, url: str, fixes: list[Fix]) -> dict:
+def _probe(page) -> dict[tuple[str, str], str]:
+    """{(rule, element identity): axe target} for one axe run on the live page."""
+    return {(rule, ident): target for rule, ident, target in page.evaluate(PROBE_JS, RUN_OPTIONS)}
+
+
+def verify(browser, url: str, fixes: list[Fix], stability_gap_ms: int = 1000) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         har = Path(tmp) / "page.har"
 
         page = open_page(browser, url, har=har, record_har=True)  # the only real visit
-        first, second = _identify(page), _identify(page)
+        first = _probe(page)
+        page.wait_for_timeout(stability_gap_ms)  # lets carousels and timers change the page
+        second = _probe(page)
         page.context.close()  # writes the recording
 
-        stable, unstable = first & second, first ^ second
-        flaky_rules = {rule for rule, _ in unstable}
+        # Stable = the same element flagged for the same rule in both runs.
+        stable = {(rule, second[(rule, ident)]) for rule, ident in first.keys() & second.keys()}
+        changed = first.keys() ^ second.keys()
+        unstable = {(rule, first.get((rule, ident)) or second[(rule, ident)])
+                    for rule, ident in changed}
+        flaky_rules = {rule for rule, _ in changed}
         stamps = {t: f"v{i}" for i, t in enumerate(sorted({t for _, t in stable}))
                   if len(json.loads(t)) == 1}  # nodes inside iframes cannot be stamped
         baseline = {(rule, stamps.get(t, t)) for rule, t in stable}

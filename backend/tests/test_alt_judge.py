@@ -1,7 +1,8 @@
 import json
+
 import pytest
 
-from cif.alt.judge import AltJudgment, format_judge_prompt, judge_alt
+from cif.alt.judge import format_judge_prompt, judge_alt
 from cif.llm.base import Client
 from cif.llm.fake import FakeProvider
 

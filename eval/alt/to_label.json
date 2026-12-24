@@ -1,0 +1,290 @@
+[
+  {
+    "id": "ALT-TEST-48",
+    "image": "images/ALT-TEST-48.jpg",
+    "alt": "Chicken pieces in sauce",
+    "context": "Recipe card. The heading directly above the photo reads 'Chicken pieces in sauce'."
+  },
+  {
+    "id": "ALT-TEST-34",
+    "image": "images/ALT-TEST-34.jpg",
+    "alt": "Landscape sketch with trees",
+    "context": "Picture behind the sign-up box for a newsletter about gardening."
+  },
+  {
+    "id": "ALT-TEST-28",
+    "image": "images/ALT-TEST-28.jpg",
+    "alt": "Wheelchair accessible",
+    "context": "Icon in a venue's list of facilities, with no text beside it."
+  },
+  {
+    "id": "ALT-TEST-47",
+    "image": "images/ALT-TEST-47.jpg",
+    "alt": "Person serving food from a large pot into a takeaway box",
+    "context": "Article about street food sellers in Botswana."
+  },
+  {
+    "id": "ALT-TEST-41",
+    "image": "images/ALT-TEST-41.png",
+    "alt": "Stacked bar chart",
+    "context": "Page about historical book production. A table directly below, with the same title, gives every figure in the chart."
+  },
+  {
+    "id": "ALT-TEST-20",
+    "image": "images/ALT-TEST-20.jpg",
+    "alt": "Diagram of the sulfur-iodine cycle: water goes in, hydrogen and oxygen come out, and iodine and sulfur dioxide are reused",
+    "context": "Chemistry article. The individual reactions are explained in the text below."
+  },
+  {
+    "id": "ALT-TEST-26",
+    "image": "images/ALT-TEST-26.png",
+    "alt": "Weather map of the United States",
+    "context": "Forecast archive. The text below describes every front and pressure system on the map."
+  },
+  {
+    "id": "ALT-TEST-39",
+    "image": "images/ALT-TEST-39.jpg",
+    "alt": "Portrait of a man",
+    "context": "Biography page of the actor Edward M. Favor."
+  },
+  {
+    "id": "ALT-TEST-17",
+    "image": "images/ALT-TEST-17.jpg",
+    "alt": "Painting of two bookcases filled with old, worn books and papers",
+    "context": "Art history page about the painter Giuseppe Maria Crespi."
+  },
+  {
+    "id": "ALT-TEST-15",
+    "image": "images/ALT-TEST-15.jpg",
+    "alt": "Large telescope inside an observatory dome",
+    "context": "University page inviting visitors to the observatory."
+  },
+  {
+    "id": "ALT-TEST-45",
+    "image": "images/ALT-TEST-45.jpg",
+    "alt": "Sign reading: Road ends in water, 300 feet",
+    "context": "Visitor information for a lake recreation area."
+  },
+  {
+    "id": "ALT-TEST-16",
+    "image": "images/ALT-TEST-16.jpg",
+    "alt": "Three wind turbines standing over fields and trees",
+    "context": "News article about a local wind farm."
+  },
+  {
+    "id": "ALT-TEST-12",
+    "image": "images/ALT-TEST-12.jpg",
+    "alt": "Waterfall in an autumn forest",
+    "context": "Photo with a visible caption directly below it: 'Waterfall in an autumn forest, Flathead National Forest'."
+  },
+  {
+    "id": "ALT-TEST-35",
+    "image": "images/ALT-TEST-35.jpg",
+    "alt": "Green apple",
+    "context": "Catalogue record for a historical watercolour in a fruit illustration collection."
+  },
+  {
+    "id": "ALT-TEST-27",
+    "image": "images/ALT-TEST-27.png",
+    "alt": "Recycling symbol",
+    "context": "Guide explaining what the number and letters inside each recycling symbol mean."
+  },
+  {
+    "id": "ALT-TEST-32",
+    "image": "images/ALT-TEST-32.jpg",
+    "alt": "Ornamental floral border design",
+    "context": "Pattern running down the side of a wedding invitation website."
+  },
+  {
+    "id": "ALT-TEST-18",
+    "image": "images/ALT-TEST-18.jpg",
+    "alt": "Black and white photo",
+    "context": "History page about how Soldier Field stadium was built in the 1920s."
+  },
+  {
+    "id": "ALT-TEST-03",
+    "image": "images/ALT-TEST-03.jpg",
+    "alt": "Herd of elephants, including calves, walking beside a waterhole",
+    "context": "Magazine article about family life in elephant herds."
+  },
+  {
+    "id": "ALT-TEST-21",
+    "image": "images/ALT-TEST-21.jpg",
+    "alt": "Tree trunk",
+    "context": "Science article from the 1880s showing how an experimental box was strapped to a tree."
+  },
+  {
+    "id": "ALT-TEST-25",
+    "image": "images/ALT-TEST-25.png",
+    "alt": "map.png",
+    "context": "Transport history page about Manhattan's subway lines in 1928."
+  },
+  {
+    "id": "ALT-TEST-11",
+    "image": "images/ALT-TEST-11.jpg",
+    "alt": "Modern wind turbine on a hill",
+    "context": "Page about historic buildings in Warwickshire."
+  },
+  {
+    "id": "ALT-TEST-37",
+    "image": "images/ALT-TEST-37.png",
+    "alt": "Red fabric",
+    "context": "Fabric shop product page. Customers choose between several red fabrics by their woven pattern."
+  },
+  {
+    "id": "ALT-TEST-10",
+    "image": "images/ALT-TEST-10.jpg",
+    "alt": "Black steam locomotive pulling red carriages across a low river bridge",
+    "context": "Heritage railway's page about its excursion trains."
+  },
+  {
+    "id": "ALT-TEST-36",
+    "image": "images/ALT-TEST-36.jpg",
+    "alt": "Pink, blue and green gradient with vertical stripes",
+    "context": "Banner background behind a software company's slogan."
+  },
+  {
+    "id": "ALT-TEST-46",
+    "image": "images/ALT-TEST-46.jpg",
+    "alt": "Sign",
+    "context": "Town hall notice telling visitors about a winter hazard outside the building."
+  },
+  {
+    "id": "ALT-TEST-31",
+    "image": "images/ALT-TEST-31.jpg",
+    "alt": "Back of an unused Madeira postcard with an archive stamp",
+    "context": "Regional archive's record for this postcard."
+  },
+  {
+    "id": "ALT-TEST-06",
+    "image": "images/ALT-TEST-06.jpg",
+    "alt": "Yellow goldenrod flowers",
+    "context": "Article section about which insects visit goldenrod."
+  },
+  {
+    "id": "ALT-TEST-33",
+    "image": "images/ALT-TEST-33.jpg",
+    "alt": "The Moon seen from space",
+    "context": "Primary school lesson about our planet."
+  },
+  {
+    "id": "ALT-TEST-43",
+    "image": "images/ALT-TEST-43.png",
+    "alt": "Bar chart of monthly edits, near zero for years and then climbing steeply to more than 1,600",
+    "context": "Statistics page about how often an article is edited."
+  },
+  {
+    "id": "ALT-TEST-13",
+    "image": "images/ALT-TEST-13.jpg",
+    "alt": "Loaf of bread",
+    "context": "Small picture beside the menu link 'Bread recipes' on a cookery site."
+  },
+  {
+    "id": "ALT-TEST-05",
+    "image": "images/ALT-TEST-05.jpg",
+    "alt": "Large stone country house surrounded by dense woodland",
+    "context": "Travel article describing the setting of Willersley Castle."
+  },
+  {
+    "id": "ALT-TEST-44",
+    "image": "images/ALT-TEST-44.jpg",
+    "alt": "Yellow road sign",
+    "context": "Driver's handbook explaining what each warning sign means."
+  },
+  {
+    "id": "ALT-TEST-40",
+    "image": "images/ALT-TEST-40.jpg",
+    "alt": "",
+    "context": "Full-width photo behind the title of a travel newsletter."
+  },
+  {
+    "id": "ALT-TEST-04",
+    "image": "images/ALT-TEST-04.jpg",
+    "alt": "Cat",
+    "context": "Humorous blog post about trying to work from home with a pet."
+  },
+  {
+    "id": "ALT-TEST-29",
+    "image": "images/ALT-TEST-29.jpg",
+    "alt": "Fire extinguisher sign with an arrow pointing down",
+    "context": "Workplace safety training page."
+  },
+  {
+    "id": "ALT-TEST-19",
+    "image": "images/ALT-TEST-19.jpg",
+    "alt": "Line chart",
+    "context": "Climate report on average August temperatures in Tokyo. The numbers are not given anywhere else on the page."
+  },
+  {
+    "id": "ALT-TEST-08",
+    "image": "images/ALT-TEST-08.jpg",
+    "alt": "Red and white lighthouse",
+    "context": "Stock photo above the login form on an insurance company's website."
+  },
+  {
+    "id": "ALT-TEST-02",
+    "image": "images/ALT-TEST-02.jpg",
+    "alt": "A robin perched on a branch",
+    "context": "Entry in a guide to river birds."
+  },
+  {
+    "id": "ALT-TEST-01",
+    "image": "images/ALT-TEST-01.jpg",
+    "alt": "Small blue-green glazed hedgehog figurine on an oval base",
+    "context": "Museum catalogue entry for an ancient Egyptian amulet."
+  },
+  {
+    "id": "ALT-TEST-23",
+    "image": "images/ALT-TEST-23.jpg",
+    "alt": "Speed limit 20 sign beside a road",
+    "context": "Local news story about a new speed limit."
+  },
+  {
+    "id": "ALT-TEST-38",
+    "image": "images/ALT-TEST-38.jpg",
+    "alt": "Brick wall",
+    "context": "Texture behind a testimonials section."
+  },
+  {
+    "id": "ALT-TEST-22",
+    "image": "images/ALT-TEST-22.jpg",
+    "alt": "Street at night with a stop sign",
+    "context": "Road rules page explaining signs that tell drivers where to stop at a red light."
+  },
+  {
+    "id": "ALT-TEST-07",
+    "image": "images/ALT-TEST-07.jpg",
+    "alt": "Sea turtle swimming",
+    "context": "Thumbnail in a list of news stories. The link text right next to it reads 'Sea turtle numbers recover'."
+  },
+  {
+    "id": "ALT-TEST-49",
+    "image": "images/ALT-TEST-49.jpg",
+    "alt": "",
+    "context": "Recipe page. This is the only picture of what the finished soup should look like."
+  },
+  {
+    "id": "ALT-TEST-09",
+    "image": "images/ALT-TEST-09.jpg",
+    "alt": "Footbridge",
+    "context": "Hiking page explaining that two bridges cross this gorge at very different heights."
+  },
+  {
+    "id": "ALT-TEST-30",
+    "image": "images/ALT-TEST-30.png",
+    "alt": "World map",
+    "context": "Faint background behind the heading 'Our offices around the world'."
+  },
+  {
+    "id": "ALT-TEST-24",
+    "image": "images/ALT-TEST-24.jpg",
+    "alt": "No smoking sign on an outdoor pillar",
+    "context": "Page about outdoor places where smoking is not allowed."
+  },
+  {
+    "id": "ALT-TEST-14",
+    "image": "images/ALT-TEST-14.jpg",
+    "alt": "Sushi platter",
+    "context": "Restaurant menu. This photo is the only description of what the sharing platter contains."
+  }
+]

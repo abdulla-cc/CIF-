@@ -30,6 +30,8 @@ def main() -> None:
                 max_pages=args.max_pages, max_depth=args.max_depth, delay=max(1.0, args.delay)):
             line = f"{visit.status:15} {visit.url}"
             if report:
+                value = report.score.value
+                line += f"\n    score {'not available' if value is None else f'{value}/100'}"
                 rules = ", ".join(f"{r.rule} x{len(r.nodes)}" for r in report.rules)
                 line += f"\n    {report.violations_before} problems: {rules or 'none found automatically'}"
                 line += f"\n    {len(report.needs_review)} rules need a manual check"
@@ -43,7 +45,7 @@ def main() -> None:
                           "detail": visit.detail,
                           "report": report.model_dump(mode="json") if report else None})
         browser.close()
-    print("Automated checks find only some accessibility problems. This is not a compliance result.")
+    print("Automated checks find only some accessibility problems. The score covers automated checks only and is not a compliance score.")
     if args.out:
         args.out.write_text(json.dumps(pages, indent=2, ensure_ascii=False) + "\n",
                             encoding="utf-8", newline="\n")

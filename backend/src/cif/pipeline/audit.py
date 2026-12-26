@@ -15,6 +15,7 @@ from cif.llm.base import Client, LLMError, QuotaExhausted
 from cif.llm.prompts import ElementFix
 from cif.pipeline.models import ManualReviewItem, NodeReport, PageReport, RuleReport
 from cif.scan.axe import open_page, scan_page
+from cif.score import score
 
 
 def _run_audit(
@@ -165,6 +166,7 @@ def _run_audit(
     return PageReport(
         url=url,
         axe_version=scan["axe_version"],
+        score=score(scan["checks"]),
         violations_before=violations_before,
         violations_after=violations_after,
         verified_fixes=verified_count,

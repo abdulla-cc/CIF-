@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from cif.fix.patch import Patch
 from cif.llm.prompts import RuleExplanation
+from cif.score import Score
 
 
 class NodeReport(BaseModel):
@@ -50,6 +51,7 @@ class ManualReviewItem(BaseModel):
 class PageReport(BaseModel):
     url: str
     axe_version: str
+    score: Score | None = None  # None only in reports saved before scores existed
     violations_before: int
     violations_after: int
     verified_fixes: int

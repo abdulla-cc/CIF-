@@ -8,6 +8,8 @@ from playwright.sync_api import Page, sync_playwright
 AXE_JS = (Path(__file__).parent / "vendor" / "axe.min.js").read_text(encoding="utf-8")
 WCAG_TAGS = {"wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"}
 RUN_OPTIONS = {"runOnly": {"type": "tag", "values": [*sorted(WCAG_TAGS), "best-practice"]}}
+# Internal to axe, which is why the vendored version is pinned; test_scan checks it still works.
+IMPACTS_JS = "Object.fromEntries(axe._audit.rules.map(r => [r.id, r.impact]))"
 
 
 def _rule(result: dict) -> dict:
@@ -24,6 +26,20 @@ def _rule(result: dict) -> dict:
     }
 
 
+def _checks(raw: dict, impacts: dict[str, str]) -> list[dict]:
+    """One outcome per WCAG rule that applies to the page. axe lists a rule under several headings
+    when its elements differ, so the worst one wins. Passed rules have no impact in axe's results,
+    so every rule gets the fixed impact from its definition."""
+    outcomes = {}
+    for heading, outcome in (("passes", "passed"), ("incomplete", "undecided"),
+                             ("violations", "failed")):
+        for result in raw[heading]:
+            if WCAG_TAGS & set(result["tags"]):
+                outcomes[result["id"]] = outcome
+    return [{"rule": rule, "impact": impacts[rule], "outcome": outcome}
+            for rule, outcome in sorted(outcomes.items())]
+
+
 def scan_page(page: Page) -> dict:
     """Run axe on an already-loaded page (axe must have been added as an init script)."""
     raw = page.evaluate("options => axe.run(document, options)", RUN_OPTIONS)
@@ -32,6 +48,7 @@ def scan_page(page: Page) -> dict:
         "axe_version": raw["testEngine"]["version"],
         "violations": [_rule(r) for r in raw["violations"]],
         "incomplete": [_rule(r) for r in raw["incomplete"]],
+        "checks": _checks(raw, page.evaluate(IMPACTS_JS)),
     }
 
 

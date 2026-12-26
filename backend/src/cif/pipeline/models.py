@@ -51,6 +51,7 @@ class ManualReviewItem(BaseModel):
 class PageReport(BaseModel):
     url: str
     axe_version: str
+    model: str | None = None  # the AI model that wrote the explanations and fixes, if any
     score: Score | None = None  # None only in reports saved before scores existed
     violations_before: int
     violations_after: int

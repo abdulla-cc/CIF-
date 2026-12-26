@@ -92,6 +92,14 @@ def test_unknown_audit(api, audit_id, code):
     assert api.get(f"/api/audits/{audit_id}").status_code == code
 
 
+def test_report_waits_until_the_audit_has_ended(api):
+    location = api.post("/api/audits", json=GOOD).headers["Location"]
+
+    early = api.get(f"{location}/report")
+    assert (early.status_code, early.json()["detail"]) == (409, "audit 1 is queued")
+    assert api.get("/api/audits/999/report").status_code == 404
+
+
 def test_other_websites_cannot_use_the_api(api, queue):
     # A page on another site can send a form or plain text without the browser asking first.
     text = '{"url": "https://a.example", "permission_confirmed": true}'
@@ -114,6 +122,10 @@ def test_api_and_worker_together(api, database, site_url):
 
     body = api.get(f"/api/audits/{audit_id}").json()
     assert (body["status"], body["error"], len(body["pages"])) == ("done", None, 2)
+    report = api.get(f"/api/audits/{audit_id}/report").json()
+    assert (report["format_version"], report["status"]) == (1, "done")
+    assert [p["report"]["score"]["value"] for p in report["pages"]] == [
+        p["score"] for p in body["pages"]]
     assert body["pages"][0]["score"] == 83
     assert body["pages"][0]["problems"] > 0
     assert body["created_at"] < body["finished_at"] <= time.time()

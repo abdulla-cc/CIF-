@@ -18,6 +18,7 @@ from cif.crawl.rules import normalise
 from cif.db import connect, migrate
 from cif.db.models import Audit, Page
 from cif.jobs.queue import Queue
+from cif.report import AuditReport, NotFinished, load
 
 
 @asynccontextmanager
@@ -101,6 +102,18 @@ def create_audit(new: NewAudit, request: Request, response: Response) -> AuditSt
 def get_audit(audit_id: Annotated[int, Path(ge=1, lt=2**63)], request: Request) -> AuditStatus:
     """Progress of an audit. Ask again every few seconds until it is done or failed."""
     return _status(request.app.state.engine, audit_id)
+
+
+@app.get("/api/audits/{audit_id}/report")
+def get_report(audit_id: Annotated[int, Path(ge=1, lt=2**63)], request: Request) -> AuditReport:
+    """The full report, once the audit is done or failed."""
+    try:
+        report = load(request.app.state.engine, audit_id)
+    except NotFinished as e:
+        raise HTTPException(409, str(e)) from e
+    if report is None:
+        raise HTTPException(404, "No such audit")
+    return report
 
 
 def _status(engine, audit_id: int) -> AuditStatus:

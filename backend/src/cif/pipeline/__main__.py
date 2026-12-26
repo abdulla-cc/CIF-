@@ -1,12 +1,13 @@
 """Audit a website you are allowed to audit: python -m cif.pipeline https://example.com/"""
 
 import argparse
-import json
+import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 from cif.pipeline.audit import audit_site
+from cif.report import DISCLAIMER, AuditReport, ReportPage
 
 
 def main() -> None:
@@ -22,12 +23,13 @@ def main() -> None:
     parser.add_argument("--out", type=Path, help="write the full report as JSON")
     args = parser.parse_args()
 
-    pages = []
+    options = {"mode": "baseline" if args.fix else "scan_only", "under": "/" + args.under.lstrip("/"),
+               "max_pages": args.max_pages, "max_depth": args.max_depth}
+    started, pages = time.time(), []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         for visit, report in audit_site(
-                browser, args.url, mode="baseline" if args.fix else "scan_only", under="/" + args.under.lstrip("/"),
-                max_pages=args.max_pages, max_depth=args.max_depth, delay=max(1.0, args.delay)):
+                browser, args.url, delay=max(1.0, args.delay), **options):
             line = f"{visit.status:15} {visit.url}"
             if report:
                 value = report.score.value
@@ -41,14 +43,14 @@ def main() -> None:
             elif visit.detail:
                 line += f"  ({visit.detail})"
             print(line, flush=True)
-            pages.append({"url": visit.url, "depth": visit.depth, "status": visit.status,
-                          "detail": visit.detail,
-                          "report": report.model_dump(mode="json") if report else None})
+            pages.append(ReportPage(url=visit.url, requested_url=visit.requested_url,
+                                    depth=visit.depth, status=visit.status, detail=visit.detail,
+                                    report=report))
         browser.close()
-    print("Automated checks find only some accessibility problems. The score covers automated checks only and is not a compliance score.")
+    print(DISCLAIMER)
     if args.out:
-        args.out.write_text(json.dumps(pages, indent=2, ensure_ascii=False) + "\n",
-                            encoding="utf-8", newline="\n")
+        AuditReport(url=args.url, status="done", created_at=started, finished_at=time.time(),
+                    pages=pages, **options).write(args.out)
 
 
 if __name__ == "__main__":

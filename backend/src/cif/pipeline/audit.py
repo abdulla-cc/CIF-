@@ -166,6 +166,7 @@ def _run_audit(
     return PageReport(
         url=url,
         axe_version=scan["axe_version"],
+        model=client.provider.model if mode == "llm" and client else None,
         score=score(scan["checks"]),
         violations_before=violations_before,
         violations_after=violations_after,

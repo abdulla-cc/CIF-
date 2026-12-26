@@ -14,10 +14,12 @@ dependencies = [
     "playwright==1.65.1",
     "pydantic==2.14.3",
     "protego==0.7.0",  # robots.txt; the standard library parser ignores wildcards
+    "sqlalchemy==2.1.10",
+    "alembic==1.20.1",
 ]
 
 [tool.setuptools.package-data]
-cif = ["scan/vendor/*"]
+cif = ["scan/vendor/*", "db/migrations/*.py", "db/migrations/versions/*.py"]
 
 [project.optional-dependencies]
 dev = [

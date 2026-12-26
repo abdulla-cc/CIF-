@@ -12,7 +12,7 @@ from cif.db import connect, migrate
 from cif.jobs.queue import Queue
 from cif.report import AuditReport, NotFinished, load
 
-SAMPLE = Path(__file__).parent / "data" / "report_v1.json"
+SAMPLE = Path(__file__).parent / "report_v1.json"
 
 
 @pytest.fixture

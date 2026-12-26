@@ -1,0 +1,84 @@
+{
+  "format_version": 1,
+  "disclaimer": "Automated checks only.",
+  "url": "https://a.example/",
+  "under": "/",
+  "max_pages": 2,
+  "max_depth": 2,
+  "mode": "llm",
+  "status": "failed",
+  "error": "stopped after 3600 s in total",
+  "created_at": 1798300835.5,
+  "finished_at": 1798304435.5,
+  "pages": [
+    {
+      "url": "https://a.example/home",
+      "requested_url": "https://a.example/",
+      "depth": 0,
+      "status": "scanned",
+      "detail": "",
+      "report": {
+        "url": "https://a.example/home",
+        "axe_version": "4.14.0",
+        "model": "gemini-3.5-flash-lite",
+        "score": {
+          "value": 41,
+          "passed_weight": 7,
+          "failed_weight": 10,
+          "rules": [
+            {"rule": "document-title", "impact": "serious", "weight": 7, "outcome": "passed"},
+            {"rule": "image-alt", "impact": "critical", "weight": 10, "outcome": "failed"}
+          ]
+        },
+        "violations_before": 1,
+        "violations_after": 0,
+        "verified_fixes": 1,
+        "unstable_violations": [],
+        "rules": [
+          {
+            "rule": "image-alt",
+            "group": "wcag",
+            "impact": "critical",
+            "help": "Images must have alternative text",
+            "help_url": "https://dequeuniversity.com/rules/axe/4.14/image-alt",
+            "explanation": {"summary": "The logo has no text.", "why_it_matters": "It is skipped."},
+            "nodes": [
+              {
+                "target": ["#logo"],
+                "html": "<img id=\"logo\" src=\"café.png\">",
+                "summary": "Element does not have an alt attribute",
+                "fix_explanation": "Adds a description.",
+                "patch": {
+                  "operations": [
+                    {"op": "set_attribute", "selector": "#logo", "name": "alt", "value": "Café logo"}
+                  ]
+                },
+                "status": "verified",
+                "status_detail": null,
+                "retried": false
+              }
+            ]
+          }
+        ],
+        "needs_review": [
+          {
+            "rule": "color-contrast",
+            "group": "wcag",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast",
+            "nodes": [{"target": ["p"], "html": "<p>Hi</p>", "summary": null}]
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://a.example/slow",
+      "requested_url": "https://a.example/slow",
+      "depth": 1,
+      "status": "timeout",
+      "detail": "not loaded within 30 s",
+      "report": null
+    }
+  ]
+}

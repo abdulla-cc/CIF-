@@ -132,7 +132,7 @@ def test_api_and_worker_together(api, database, site_url):
 
 
 def test_local_addresses_are_refused_by_the_worker(api, database, site_url):
-    audit_id = api.post("/api/audits", json=GOOD | {"url": site_url}).json()["id"]
+    audit_id = api.post("/api/audits", json=GOOD | {"url": site_url, "mode": "scan_only"}).json()["id"]
 
     work(Settings(database), once=True)
 

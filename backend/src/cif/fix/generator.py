@@ -5,7 +5,7 @@ from typing import Any
 
 from cif.fix.patch import Patch
 from cif.fix.verify import Fix, verify
-from cif.llm.base import Client, LLMError
+from cif.llm.base import Client, LLMError, QuotaExhausted
 from cif.llm.prompts import (
     ElementFix,
     ProposedFixes,
@@ -52,6 +52,8 @@ def propose_fixes_for_rule(
     try:
         proposed, _ = client.structured(prompt, ProposedFixes)
         return proposed.fixes
+    except QuotaExhausted:
+        raise  # not "no fix found": the audit must say why it stopped
     except LLMError:
         # If the batch fails, return empty list rather than crashing the audit
         return []
@@ -82,6 +84,8 @@ def propose_retry_fix(
     try:
         fix, _ = client.structured(prompt, ElementFix)
         return fix
+    except QuotaExhausted:
+        raise  # not "no fix found": the audit must say why it stopped
     except LLMError:
         return None
 

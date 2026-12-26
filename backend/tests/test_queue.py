@@ -112,6 +112,13 @@ def test_crashing_every_time_ends_as_failed(queue):
         "failed", "stopped unexpectedly 3 times")
 
 
+def test_released_jobs_do_not_use_up_an_attempt(queue):
+    audit_id = queue.add("https://a.example/")
+    for _ in range(5):
+        queue.release(queue.claim())
+    assert (row(queue, audit_id).status, row(queue, audit_id).attempts) == ("queued", 0)
+
+
 def test_errors_are_retried_up_to_three_attempts_unless_pointless(queue):
     audit_id = queue.add("https://a.example/")
     for expected in ("queued", "queued", "failed"):

@@ -11,7 +11,7 @@ from cif.crawl.crawler import PageVisit, crawl
 from cif.fix.baseline import baseline_fix
 from cif.fix.generator import explain_rule, propose_fixes_for_rule, verify_with_retry
 from cif.fix.verify import Fix, verify
-from cif.llm.base import Client
+from cif.llm.base import Client, LLMError, QuotaExhausted
 from cif.llm.prompts import ElementFix
 from cif.pipeline.models import ManualReviewItem, NodeReport, PageReport, RuleReport
 from cif.scan.axe import open_page, scan_page
@@ -45,7 +45,12 @@ def _run_audit(
     if mode == "llm" and client:
         for rule in violations:
             rule_id = rule["rule"]
-            rule_explanations[rule_id] = explain_rule(rule, client)
+            try:
+                rule_explanations[rule_id] = explain_rule(rule, client)
+            except QuotaExhausted:
+                raise
+            except LLMError:
+                pass  # the report keeps axe's own help text
             fixes = propose_fixes_for_rule(url, rule, client)
             proposed_fixes.extend(fixes)
     elif mode == "baseline":

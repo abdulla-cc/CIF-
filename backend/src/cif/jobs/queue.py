@@ -96,6 +96,10 @@ class Queue:
         else:
             self._end(job, status="failed", finished_at=self.clock(), error=error)
 
+    def release(self, job: Job) -> None:
+        """Give the job back untouched, e.g. when the worker is being shut down."""
+        self._end(job, status="queued", attempts=Audit.attempts - 1)
+
     def _end(self, job: Job, **values) -> None:
         with self.engine.begin() as connection:
             self._update(connection, job, worker=None, lease_until=None, **values)

@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 import threading
 
 import pytest
@@ -27,6 +30,16 @@ def test_migrations_match_the_models_and_can_run_twice(engine):
     migrate(engine)
     with engine.connect() as connection:
         assert compare_metadata(MigrationContext.configure(connection), Base.metadata) == []
+
+
+def test_programs_starting_together_can_all_set_up_a_new_database(tmp_path):
+    env = os.environ | {"CIF_DATABASE_URL": f"sqlite:///{(tmp_path / 'new.db').as_posix()}"}
+    programs = [subprocess.Popen([sys.executable, "-m", "cif.db"], env=env, text=True,
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                for _ in range(3)]
+    for program in programs:
+        _, error = program.communicate(timeout=60)
+        assert program.returncode == 0, error
 
 
 def test_connection_settings(engine):

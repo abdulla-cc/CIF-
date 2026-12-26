@@ -64,15 +64,17 @@ def _probe(page) -> dict[tuple[str, str], str]:
     return {(rule, ident): target for rule, ident, target in page.evaluate(PROBE_JS, RUN_OPTIONS)}
 
 
-def verify(browser, url: str, fixes: list[Fix], stability_gap_ms: int = 1000) -> dict:
+def verify(browser, url: str, fixes: list[Fix], stability_gap_ms: int = 1000,
+           recording: Path | None = None) -> dict:
+    """With recording (a HAR of this URL) the real site is not contacted at all."""
     with tempfile.TemporaryDirectory() as tmp:
-        har = Path(tmp) / "page.har"
+        har = recording or Path(tmp) / "page.har"
 
-        page = open_page(browser, url, har=har, record_har=True)  # the only real visit
+        page = open_page(browser, url, har=har, record_har=recording is None)  # the only real visit
         first = _probe(page)
         page.wait_for_timeout(stability_gap_ms)  # lets carousels and timers change the page
         second = _probe(page)
-        page.context.close()  # writes the recording
+        page.context.close()  # writes a new recording
 
         # Stable = the same element flagged for the same rule in both runs.
         stable = {(rule, second[(rule, ident)]) for rule, ident in first.keys() & second.keys()}

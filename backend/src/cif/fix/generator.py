@@ -1,5 +1,6 @@
 """LLM explanation and fix generation with automated verification and retry."""
 
+from pathlib import Path
 from typing import Any
 
 from cif.fix.patch import Patch
@@ -91,6 +92,7 @@ def verify_with_retry(
     initial_fixes: list[ElementFix],
     rule_map: dict[str, dict[str, Any]],
     client: Client | None = None,
+    recording: Path | None = None,
 ) -> dict[str, Any]:
     """Verify fixes on the page, with one retry attempt for failed fixes if client is provided.
 
@@ -113,7 +115,7 @@ def verify_with_retry(
                 if f.rule:
                     break
 
-    first_run = verify(browser, url, fixes_to_verify)
+    first_run = verify(browser, url, fixes_to_verify, recording=recording)
     results = first_run["results"]
 
     # Annotate results with original explanation and attempts
@@ -160,7 +162,7 @@ def verify_with_retry(
                     retry_indices.append((i, retry_elem_fix))
 
             if retry_fixes_to_verify:
-                second_run = verify(browser, url, retry_fixes_to_verify)
+                second_run = verify(browser, url, retry_fixes_to_verify, recording=recording)
                 for (orig_idx, new_fix), new_res in zip(retry_indices, second_run["results"]):
                     if new_res["status"] == "verified":
                         results[orig_idx]["status"] = "verified"
@@ -179,7 +181,7 @@ def verify_with_retry(
         from cif.fix.verify import Fix as FinalFix
         all_verified_fixes = [FinalFix(rule=r["rule"], target=r["target"], patch=r["patch"])
                               for r in results if r["status"] == "verified"]
-        final_check = verify(browser, url, all_verified_fixes)
+        final_check = verify(browser, url, all_verified_fixes, recording=recording)
         after_count = final_check["violations_after_all_verified_fixes"]
     else:
         after_count = first_run["violations_before"]

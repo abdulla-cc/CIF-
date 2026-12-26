@@ -1,9 +1,13 @@
 """The core CIF audit pipeline: scan, explain, propose fixes, verify, and report."""
 
+import tempfile
+from collections.abc import Iterator
+from pathlib import Path
 from typing import Literal
 
 from playwright.sync_api import sync_playwright
 
+from cif.crawl.crawler import PageVisit, crawl
 from cif.fix.baseline import baseline_fix
 from cif.fix.generator import explain_rule, propose_fixes_for_rule, verify_with_retry
 from cif.fix.verify import Fix, verify
@@ -19,11 +23,16 @@ def _run_audit(
     client: Client | None = None,
     mode: Literal["llm", "baseline", "scan_only"] = "llm",
     allow_retry: bool = True,
+    visit: PageVisit | None = None,
 ) -> PageReport:
-    # 1. Scan page
-    page = open_page(browser, url)
-    scan = scan_page(page)
-    page.context.close()
+    # 1. Scan page, unless the crawler already did during its single visit
+    recording = visit.recording if visit else None
+    if visit:
+        scan = visit.scan
+    else:
+        page = open_page(browser, url)
+        scan = scan_page(page)
+        page.context.close()
 
     violations = scan["violations"]
     incomplete = scan["incomplete"]
@@ -68,6 +77,7 @@ def _run_audit(
                 proposed_fixes,
                 rule_map,
                 client=client if allow_retry else None,
+                recording=recording,
             )
         else:
             # Baseline: plain verification without LLM retry
@@ -77,7 +87,7 @@ def _run_audit(
                     if any(n.get("target") == f.target for n in rdata.get("nodes", [])):
                         f.rule = rule_id
                         break
-            verif_out = verify(browser, url, fix_objs)
+            verif_out = verify(browser, url, fix_objs, recording=recording)
             # Reconstruct details
             for r, orig in zip(verif_out["results"], proposed_fixes):
                 r["explanation"] = orig.explanation
@@ -176,3 +186,22 @@ def audit_page(
             return _run_audit(b, url, client=client, mode=mode, allow_retry=allow_retry)
         finally:
             b.close()
+
+
+def audit_site(
+    browser,
+    start_url: str,
+    client: Client | None = None,
+    mode: Literal["llm", "baseline", "scan_only"] = "llm",
+    **crawl_options,
+) -> Iterator[tuple[PageVisit, PageReport | None]]:
+    """Crawl a site and audit each page from the recording of its single visit.
+
+    Pages that could not be scanned come back with their status and no report, never as clean.
+    """
+    with tempfile.TemporaryDirectory() as folder:
+        for visit in crawl(browser, start_url, Path(folder), **crawl_options):
+            report = None
+            if visit.status == "scanned":
+                report = _run_audit(browser, visit.url, client=client, mode=mode, visit=visit)
+            yield visit, report

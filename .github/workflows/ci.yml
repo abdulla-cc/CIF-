@@ -19,4 +19,10 @@ jobs:
       # Headless Chromium plus the Linux system libraries it needs, for the scanner tests.
       - run: python -m playwright install --with-deps chromium
       - run: ruff check .
-      - run: pytest -W error
+      # On failure, repeat the errors as an annotation: logs need a login, annotations do not.
+      - run: |
+          set -o pipefail
+          pytest -W error 2>&1 | tee pytest.log || {
+            echo "::error title=pytest::$(grep -E '^(E  |ERROR|FAILED|[0-9]+ )' pytest.log | head -25 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+            exit 1
+          }

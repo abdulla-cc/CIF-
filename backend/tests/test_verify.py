@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 from cif.eval.detection import SITE, serve
 from cif.fix.verify import Fix, verify
+from cif.scan.axe import open_page, scan_page
 
 
 def fix(rule, target, *ops):
@@ -116,3 +117,26 @@ def test_real_site_is_visited_once_per_resource(browser):
 
     assert hits["/index.html"] == 1
     assert hits and max(hits.values()) == 1  # 3 fixes + combined pass, yet one fetch per resource
+
+
+def test_elements_without_ids_can_be_verified(browser, tmp_path):
+    # Real pages rarely have ids. axe builds a name from attributes, so any marker the verifier
+    # wrote into the page would end up in that name and match nothing on a fresh copy.
+    cell = '<td><font color="#999999"><b>text</b></font></td><td><a href="/x"><img src="i.png"></a></td>'
+    (tmp_path / "plain.html").write_text(
+        '<!doctype html><html lang="en"><head><title>t</title></head><body><main><h1>t</h1>'
+        f"<table><tr>{cell}</tr><tr>{cell}</tr></table></main></body></html>", encoding="utf-8")
+    with serve(tmp_path) as url:
+        page = open_page(browser, f"{url}/plain.html")
+        scan = scan_page(page)
+        page.context.close()
+        targets = {r["rule"]: [n["target"] for n in r["nodes"]] for r in scan["violations"]}
+        fixes = [
+            Fix(rule=rule, target=target, patch={"operations": [
+                {"op": "set_style", "selector": target[0], "property": "color", "value": "#000"}
+                if rule == "color-contrast" else
+                {"op": "set_attribute", "selector": target[0], "name": "aria-label", "value": "More"}]})
+            for rule in ("color-contrast", "link-name") for target in targets[rule]]
+        result = verify(browser, f"{url}/plain.html", fixes)
+    assert len(fixes) == 4
+    assert statuses(result) == ["verified"] * 4

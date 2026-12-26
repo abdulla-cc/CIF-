@@ -68,6 +68,16 @@ def test_breadth_first_with_depth_limit_loops_and_external_links(browser, tmp_pa
     assert all("CIF-Auditor" in agent for *_, agent in hits)
 
 
+def test_can_stay_inside_one_folder(browser, tmp_path):
+    with fake_site({"/docs/": page("/docs/a", "/blog", "/docs/out"), "/docs/a": page(), "/blog": page(),
+                    "/docs/out": (302, {"Location": "/blog"}, "")}) as (url, _):
+        visits = list(crawl(browser, url + "/docs/", tmp_path, delay=0, allow_private=True, under="/docs/"))
+        assert [(v.url.removeprefix(url), v.status) for v in visits] == [
+            ("/docs/", "scanned"), ("/docs/a", "scanned"), ("/docs/out", "load_failed")]
+        with pytest.raises(ValueError, match="not under"):
+            next(crawl(browser, url + "/", tmp_path, allow_private=True, under="/docs/"))
+
+
 def test_page_limit_counts_failures(browser, tmp_path):
     with fake_site({"/": page("/x", "/y", "/z"), "/y": page()}) as (url, _):
         assert run(browser, url, tmp_path, max_pages=3) == [

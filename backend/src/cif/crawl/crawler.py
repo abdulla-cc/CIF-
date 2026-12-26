@@ -32,11 +32,16 @@ class PageVisit:
 
 def crawl(browser, start_url: str, folder: Path, max_depth: int = 2, max_pages: int = 10,
           delay: float = 1.0, timeout: float = 30.0, allow_private: bool = False,
-          sleep: Callable[[float], None] = time.sleep) -> Iterator[PageVisit]:
-    """Yield one PageVisit per page. max_pages counts pages requested, including failures."""
+          under: str = "/", sleep: Callable[[float], None] = time.sleep) -> Iterator[PageVisit]:
+    """Yield one PageVisit per page. max_pages counts pages requested, including failures.
+
+    under limits the crawl to one folder of the site, e.g. "/docs/".
+    """
     start = normalise(start_url)
     if start is None:
         raise Blocked(f"not a crawlable URL: {start_url}")
+    if not urlsplit(start).path.startswith(under):
+        raise ValueError(f"the start page is not under {under}")
     check_address(start, allow_private)
 
     robots = Robots(start, allow_private)
@@ -69,6 +74,8 @@ def crawl(browser, start_url: str, folder: Path, max_depth: int = 2, max_pages: 
             else:  # e.g. example.com -> www.example.com: that is the site to crawl
                 site, robots = origin(visit.url), Robots(visit.url, allow_private)
         if visit.status == "scanned":
+            if not urlsplit(visit.url).path.startswith(under):
+                visit, links = PageVisit(url, depth, "load_failed", f"redirects outside {under}"), []
             if visit.url in done:
                 continue
             if not robots.allows(visit.url):
@@ -81,6 +88,7 @@ def crawl(browser, start_url: str, folder: Path, max_depth: int = 2, max_pages: 
             for link in links:
                 target = normalise(link)
                 if (target and target not in queued and origin(target) == site
+                        and urlsplit(target).path.startswith(under)
                         and not urlsplit(target).path.lower().endswith(NOT_PAGES)):
                     queued.add(target)
                     queue.append((target, depth + 1))

@@ -27,17 +27,18 @@ IDENTIFY_JS = """async (options) => {
   }));
 }"""
 
-# Baseline runs: mark each flagged element so the same element is recognised in the next run.
+# Baseline runs: number each flagged element so the same element is recognised in the next run.
 # axe's selectors are not identities: plain "button" can name a different button each time.
 PROBE_JS = """async (options) => {
-  window.__cifNextProbe ??= 0;
+  // In memory only: axe would build a marker attribute into its selectors.
+  const seen = window.__cifSeen ??= new Map();
   const result = await axe.run(document, options);
   return result.violations.flatMap(v => v.nodes.map(n => {
     const target = JSON.stringify(n.target);
     const el = n.target.length === 1 ? document.querySelector(n.target[0]) : null;
     if (!el) return [v.id, target, target];
-    el.dataset.cifProbe ??= String(window.__cifNextProbe++);
-    return [v.id, "p" + el.dataset.cifProbe, target];
+    if (!seen.has(el)) seen.set(el, "p" + seen.size);
+    return [v.id, seen.get(el), target];
   }));
 }"""
 
@@ -77,7 +78,7 @@ def verify(browser, url: str, fixes: list[Fix], stability_gap_ms: int = 1000,
         page.context.close()  # writes a new recording
 
         # Stable = the same element flagged for the same rule in both runs.
-        stable = {(rule, second[(rule, ident)]) for rule, ident in first.keys() & second.keys()}
+        stable = {(rule, first[(rule, ident)]) for rule, ident in first.keys() & second.keys()}
         changed = first.keys() ^ second.keys()
         unstable = {(rule, first.get((rule, ident)) or second[(rule, ident)])
                     for rule, ident in changed}

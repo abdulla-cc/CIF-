@@ -1,0 +1,161 @@
+{
+  "ALT-TEST-48": {
+    "label": "should_be_decorative",
+    "reason": "Repeats the heading directly above the photo (\"Chicken pieces in sauce\"), making the alt text redundant."
+  },
+  "ALT-TEST-34": {
+    "label": "should_be_decorative",
+    "reason": "Background artwork behind a newsletter sign-up box adds no meaning and should be decorative "
+  },
+  "ALT-TEST-28": {
+    "label": "good",
+    "reason": "Concise, accurate meaning for a standalone accessibility icon in a facilities list"
+  },
+  "ALT-TEST-47": {
+    "label": "good"
+  },
+  "ALT-TEST-41": {
+    "label": "should_be_decorative",
+    "reason": "The table directly below already provides every figure from this chart, so the image should be decorative (alt=\"\") rather than given alt text"
+  },
+  "ALT-TEST-20": {
+    "label": "good",
+    "reason": "Concise high-level summary of the sulfur-iodine cycle; the text below covers the individual reactions"
+  },
+  "ALT-TEST-26": {
+    "label": "good"
+  },
+  "ALT-TEST-39": {
+    "label": "inadequate",
+    "reason": "Too vague for a biography page should name Edward M. Favor rather than just \"Portrait of a man.\""
+  },
+  "ALT-TEST-17": {
+    "label": "good"
+  },
+  "ALT-TEST-15": {
+    "label": "good"
+  },
+  "ALT-TEST-45": {
+    "label": "good"
+  },
+  "ALT-TEST-16": {
+    "label": "good"
+  },
+  "ALT-TEST-12": {
+    "label": "should_be_decorative",
+    "reason": "Repeats the visible caption (\"Waterfall in an autumn forest, Flathead National Forest\") directly below the photo without adding new information."
+  },
+  "ALT-TEST-35": {
+    "label": "inadequate",
+    "reason": "Too vague for a historical watercolour catalogue record—should describe the medium and visual details (e.g., watercolour painting of a blemished green apple casting a faint shadow) rather than just \"Green apple\""
+  },
+  "ALT-TEST-27": {
+    "label": "inadequate",
+    "reason": "Omits the recycling code \"43\" and \"ZN\" (zinc), which are the exact details this guide explains"
+  },
+  "ALT-TEST-32": {
+    "label": "should_be_decorative",
+    "reason": "Side-border pattern on a wedding invitation site is purely decorative and should use alt=\"\" rather than descriptive text."
+  },
+  "ALT-TEST-18": {
+    "label": "inadequate",
+    "reason": "Too vague for a history page on building Soldier Field—should describe the construction equipment and stadium rather than just \"Black and white photo\""
+  },
+  "ALT-TEST-03": {
+    "label": "good"
+  },
+  "ALT-TEST-21": {
+    "label": "inadequate",
+    "reason": "Too vague for a science article about an experimental setup—should mention the box attached to the tree trunk rather than only \"Tree trunk\""
+  },
+  "ALT-TEST-25": {
+    "label": "inadequate",
+    "reason": "Uses a raw filename (map.png) instead of describing the 1928 Manhattan subway map."
+  },
+  "ALT-TEST-11": {
+    "label": "inadequate",
+    "reason": "Misidentifies a historic stone windmill as a modern wind turbine on a page about historic buildings in Warwickshire."
+  },
+  "ALT-TEST-37": {
+    "label": "inadequate",
+    "reason": "Too vague for a fabric swatch page where customers distinguish options by their woven pattern rather than color alone."
+  },
+  "ALT-TEST-10": {
+    "label": "good"
+  },
+  "ALT-TEST-36": {
+    "label": "should_be_decorative"
+  },
+  "ALT-TEST-46": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-31": {
+    "label": "good"
+  },
+  "ALT-TEST-06": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-33": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-43": {
+    "label": "good"
+  },
+  "ALT-TEST-13": {
+    "label": "should_be_decorative"
+  },
+  "ALT-TEST-05": {
+    "label": "good"
+  },
+  "ALT-TEST-44": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-40": {
+    "label": "good"
+  },
+  "ALT-TEST-04": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-29": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-19": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-08": {
+    "label": "should_be_decorative"
+  },
+  "ALT-TEST-02": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-01": {
+    "label": "good"
+  },
+  "ALT-TEST-23": {
+    "label": "good"
+  },
+  "ALT-TEST-38": {
+    "label": "should_be_decorative"
+  },
+  "ALT-TEST-22": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-07": {
+    "label": "should_be_decorative"
+  },
+  "ALT-TEST-49": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-09": {
+    "label": "inadequate"
+  },
+  "ALT-TEST-30": {
+    "label": "should_be_decorative"
+  },
+  "ALT-TEST-24": {
+    "label": "good"
+  },
+  "ALT-TEST-14": {
+    "label": "inadequate"
+  }
+}

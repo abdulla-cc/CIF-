@@ -13,6 +13,7 @@ dependencies = [
     "uvicorn==0.54.0",
     "playwright==1.65.1",
     "pydantic==2.14.3",
+    "protego==0.7.0",  # robots.txt; the standard library parser ignores wildcards
 ]
 
 [tool.setuptools.package-data]

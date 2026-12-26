@@ -2,8 +2,8 @@
 
 import time
 from collections import deque
-from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from collections.abc import Callable, Iterable, Iterator
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -28,14 +28,18 @@ class PageVisit:
     detail: str = ""
     scan: dict | None = None
     recording: Path | None = None  # HAR file of the visit
+    requested_url: str = ""  # before redirects
+    links: list[str] = field(default_factory=list)  # pages to visit next
 
 
 def crawl(browser, start_url: str, folder: Path, max_depth: int = 2, max_pages: int = 10,
           delay: float = 1.0, timeout: float = 30.0, allow_private: bool = False,
-          under: str = "/", sleep: Callable[[float], None] = time.sleep) -> Iterator[PageVisit]:
+          under: str = "/", resume: Iterable[PageVisit] = (),
+          sleep: Callable[[float], None] = time.sleep) -> Iterator[PageVisit]:
     """Yield one PageVisit per page. max_pages counts pages requested, including failures.
 
-    under limits the crawl to one folder of the site, e.g. "/docs/".
+    under limits the crawl to one folder of the site, e.g. "/docs/". resume takes the pages an
+    interrupted crawl already yielded: they are followed again but neither requested nor yielded.
     """
     start = normalise(start_url)
     if start is None:
@@ -46,6 +50,7 @@ def crawl(browser, start_url: str, folder: Path, max_depth: int = 2, max_pages: 
 
     robots = Robots(start, allow_private)
     site = origin(start)
+    known = {visit.requested_url: visit for visit in resume}
     queue, queued = deque([(start, 0)]), {start}
     done: set[str] = set()  # final URLs, so two links redirecting to one page count once
     requested, last = 0, None
@@ -55,49 +60,58 @@ def crawl(browser, start_url: str, folder: Path, max_depth: int = 2, max_pages: 
         if url in done:
             continue
         if not robots.allows(url):
-            yield PageVisit(url, depth, "skipped_robots", "disallowed by robots.txt")
+            if url not in known:
+                yield PageVisit(url, depth, "skipped_robots", "disallowed by robots.txt",
+                                requested_url=url)
             continue
 
-        if last is not None:
-            wait = max(delay, robots.delay) - (time.monotonic() - last)
-            if wait > 0:
-                sleep(wait)
-        last = time.monotonic()
         requested += 1
-        visit, links = _visit(browser, url, depth, folder / f"page{requested}.har",
-                              timeout, allow_private)
-
-        if visit.status == "scanned" and origin(visit.url) != site:
-            if url != start:
-                visit = PageVisit(url, depth, "load_failed", f"redirects to another site: {visit.url}")
-                links = []
-            else:  # e.g. example.com -> www.example.com: that is the site to crawl
+        if url in known:
+            visit = known[url]
+            if visit.status == "scanned" and url == start and origin(visit.url) != site:
                 site, robots = origin(visit.url), Robots(visit.url, allow_private)
-        if visit.status == "scanned":
-            if not urlsplit(visit.url).path.startswith(under):
-                visit, links = PageVisit(url, depth, "load_failed", f"redirects outside {under}"), []
-            if visit.url in done:
-                continue
-            if not robots.allows(visit.url):
-                visit, links = PageVisit(visit.url, depth, "skipped_robots",
-                                         "redirects to a page disallowed by robots.txt"), []
-        done |= {url, visit.url}
-        yield visit
+        else:
+            if last is not None:
+                wait = max(delay, robots.delay) - (time.monotonic() - last)
+                if wait > 0:
+                    sleep(wait)
+            last = time.monotonic()
+            visit = _visit(browser, url, depth, folder / f"page{requested}.har", timeout, allow_private)
 
+            problem = None
+            if visit.status == "scanned" and origin(visit.url) != site:
+                if url == start:  # e.g. example.com -> www.example.com: that is the site to crawl
+                    site, robots = origin(visit.url), Robots(visit.url, allow_private)
+                else:
+                    problem = PageVisit(url, depth, "load_failed",
+                                        f"redirects to another site: {visit.url}")
+            if visit.status == "scanned" and problem is None:
+                if not urlsplit(visit.url).path.startswith(under):
+                    problem = PageVisit(url, depth, "load_failed", f"redirects outside {under}")
+                elif visit.url in done:
+                    continue
+                elif not robots.allows(visit.url):
+                    problem = PageVisit(visit.url, depth, "skipped_robots",
+                                        "redirects to a page disallowed by robots.txt")
+            visit = problem or visit
+            visit.requested_url = url
+            visit.links = [t for t in dict.fromkeys(map(normalise, visit.links))
+                           if t and origin(t) == site and urlsplit(t).path.startswith(under)
+                           and not urlsplit(t).path.lower().endswith(NOT_PAGES)]
+            yield visit
+
+        done |= {url, visit.url}
         if depth < max_depth:
-            for link in links:
-                target = normalise(link)
-                if (target and target not in queued and origin(target) == site
-                        and urlsplit(target).path.startswith(under)
-                        and not urlsplit(target).path.lower().endswith(NOT_PAGES)):
-                    queued.add(target)
-                    queue.append((target, depth + 1))
+            for link in visit.links:
+                if link not in queued:
+                    queued.add(link)
+                    queue.append((link, depth + 1))
 
 
 def _visit(browser, url: str, depth: int, har: Path, timeout: float,
-           allow_private: bool) -> tuple[PageVisit, list[str]]:
+           allow_private: bool) -> PageVisit:
     def failed(status, detail):
-        return PageVisit(url, depth, status, detail), []
+        return PageVisit(url, depth, status, detail)
 
     checked: dict[tuple[str, str], bool] = {}
 
@@ -138,7 +152,7 @@ def _visit(browser, url: str, depth: int, har: Path, timeout: float,
             return failed("load_failed", "page moved to an unsupported address")
         scan = scan_page(page)
         links = page.eval_on_selector_all("a[href], area[href]", LINKS_JS)
-        return PageVisit(final, depth, "scanned", scan=scan, recording=har), links
+        return PageVisit(final, depth, "scanned", scan=scan, recording=har, links=links)
     except PlaywrightTimeout:
         return failed("timeout", f"not loaded within {timeout:g} s")
     except PlaywrightError as e:

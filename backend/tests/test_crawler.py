@@ -78,6 +78,21 @@ def test_can_stay_inside_one_folder(browser, tmp_path):
             next(crawl(browser, url + "/", tmp_path, allow_private=True, under="/docs/"))
 
 
+def test_resume_continues_without_revisiting(browser, tmp_path):
+    pages = {"/": page("/a", "/b"), "/a": page("/a1"), "/b": page(), "/a1": page()}
+    with fake_site(pages) as (url, hits):
+        options = {"delay": 0, "allow_private": True, "max_pages": 4}
+        first = []
+        for visit in crawl(browser, url, tmp_path, **options):
+            first.append(visit)
+            if len(first) == 2:
+                break  # the worker dies here
+        hits.clear()
+        rest = list(crawl(browser, url, tmp_path, resume=first, **options))
+    assert [v.url.removeprefix(url) for v in first + rest] == ["/", "/a", "/b", "/a1"]
+    assert {path for path, *_ in hits} - {"/favicon.ico"} == {"/robots.txt", "/b", "/a1"}
+
+
 def test_page_limit_counts_failures(browser, tmp_path):
     with fake_site({"/": page("/x", "/y", "/z"), "/y": page()}) as (url, _):
         assert run(browser, url, tmp_path, max_pages=3) == [
